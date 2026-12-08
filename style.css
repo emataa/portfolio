@@ -825,6 +825,19 @@ a:focus-visible {
   opacity: 1;
   transform: none;
 }
+/* Fail open: the `js` class is set inline before script.js arrives. If the
+   script never loads or throws before the observer is wired, nothing would
+   add .is-visible, so the hero shows itself after a beat anyway. Once
+   .is-visible lands, this rule stops matching and the transition owns it. */
+.js .reveal:not(.is-visible) [data-reveal-child] {
+  animation: reveal-failsafe 0.5s var(--ease-out) 2s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .hero-intro > :nth-child(2) { --d: 40ms; }
 .hero-intro > :nth-child(3) { --d: 80ms; }
 .hero-intro > :nth-child(4) { --d: 120ms; }
