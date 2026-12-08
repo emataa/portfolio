@@ -767,14 +767,15 @@ a:focus-visible {
    Reveal-on-scroll & Responsive Breakpoints
    ========================================================= */
 
-.reveal [data-reveal-child] {
+/* Hidden only when JS is running, so the page never renders blank. */
+.js .reveal [data-reveal-child] {
   opacity: 0;
   transform: translateY(14px);
   transition:
     opacity 0.55s var(--ease),
     transform 0.55s var(--ease);
 }
-.reveal.is-visible [data-reveal-child] {
+.js .reveal.is-visible [data-reveal-child] {
   opacity: 1;
   transform: translateY(0);
 }
@@ -813,13 +814,21 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.3s var(--ease);
+    /* visibility flips after the fade so closed links leave the tab order */
+    transition:
+      opacity 0.3s var(--ease),
+      visibility 0s linear 0.3s;
     z-index: 55;
   }
   .site-nav.is-open {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
+    transition:
+      opacity 0.3s var(--ease),
+      visibility 0s linear 0s;
   }
   .site-nav ul {
     flex-direction: column;

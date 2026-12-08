@@ -33,7 +33,10 @@
       name="twitter:image"
       content="https://kenemata.com/assets/og-image.png"
     />
-    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="style.css?v=3" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -46,7 +49,7 @@
           class="nav-toggle"
           id="navToggle"
           type="button"
-          aria-label="Toggle navigation"
+          aria-label="Open navigation"
           aria-expanded="false"
           aria-controls="primary-nav"
         >
@@ -122,36 +125,65 @@
             <span class="window-title">
               kettle-vm — rustc 1.82.0 (64×32 monochrome)
             </span>
-            <div class="window-tabs" role="tablist">
+            <div class="window-tabs" role="tablist" aria-label="Preview view">
               <button
                 type="button"
                 class="win-tab is-active"
+                id="tab-vm"
+                role="tab"
+                aria-selected="true"
+                aria-controls="pane-vm"
                 data-tab-target="vm"
               >
                 CHIP-8<br />VM
               </button>
-              <button type="button" class="win-tab" data-tab-target="zsh">
+              <button
+                type="button"
+                class="win-tab"
+                id="tab-zsh"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pane-zsh"
+                tabindex="-1"
+                data-tab-target="zsh"
+              >
                 zsh //<br />inspect
               </button>
             </div>
           </div>
 
           <!-- Tab 1: CHIP-8 VM View -->
-          <div class="kettle-pane is-active" id="pane-vm">
+          <div
+            class="kettle-pane is-active"
+            id="pane-vm"
+            role="tabpanel"
+            aria-labelledby="tab-vm"
+          >
             <div class="kettle-toolbar">
               <div class="rom-group">
                 <span class="rom-label">ROM:</span>
                 <button
                   type="button"
                   class="rom-btn is-active"
+                  aria-pressed="true"
                   data-rom="invaders"
                 >
                   invaders.ch8
                 </button>
-                <button type="button" class="rom-btn" data-rom="pong">
+                <button
+                  type="button"
+                  class="rom-btn"
+                  aria-pressed="false"
+                  data-rom="pong"
+                >
                   pong.ch8
                 </button>
-                <button type="button" class="rom-btn" data-rom="maze">
+                <button
+                  type="button"
+                  class="rom-btn"
+                  aria-pressed="false"
+                  data-rom="maze"
+                >
                   10print_maze.ch8
                 </button>
               </div>
@@ -167,7 +199,15 @@
 
             <div class="kettle-body">
               <div class="kettle-screen-wrap">
-                <canvas id="chip8-canvas" width="512" height="256"></canvas>
+                <canvas
+                  id="chip8-canvas"
+                  width="512"
+                  height="256"
+                  role="img"
+                  aria-label="CHIP-8 emulator display running invaders.ch8"
+                >
+                  A CHIP-8 emulator display running a demo program.
+                </canvas>
                 <span class="vram-tag">64×32 VRAM · 600Hz</span>
               </div>
 
@@ -201,7 +241,13 @@
           </div>
 
           <!-- Tab 2: zsh // inspect View -->
-          <div class="kettle-pane" id="pane-zsh" hidden>
+          <div
+            class="kettle-pane"
+            id="pane-zsh"
+            role="tabpanel"
+            aria-labelledby="tab-zsh"
+            hidden
+          >
             <div class="zsh-terminal">
               <p>
                 <span class="prompt">ken@sfu-cs</span>:<span class="path"
@@ -533,6 +579,6 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
       </div>
     </footer>
 
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
   </body>
 </html>
