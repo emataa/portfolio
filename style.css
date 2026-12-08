@@ -1,5 +1,5 @@
 /* =========================================================
-   Portfolio — warm espresso, cream and jade
+   Portfolio — midnight indigo with purple, blue and emerald
    ========================================================= */
 
 /* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
@@ -39,45 +39,56 @@
 :root {
   color-scheme: dark;
 
-  /* Warm espresso ground, cream type, a soft jade signal. Jade marks what
-     acts or runs: links, focus, the current page and the emulator's
-     phosphor. Amber is the warm second voice for awards and paused state. */
+  /* Midnight indigo ground, white type, three colours with one job each:
+     purple for interaction (links, focus, current page, awards), emerald
+     for the emulator and anything running, blue for secondary facts
+     (companies, stacks, paths). White is the primary action. */
 
   /* Surfaces, darkest to lightest */
-  --screen: #0f0e0b; /* CHIP-8 display (also read by script.js) */
-  --bg: #1b1815;
-  --bg-glass: rgba(27, 24, 21, 0.84);
-  --bg-overlay: rgba(27, 24, 21, 0.97);
-  --sunken: #1f1c18; /* panels inset in the emulator window */
-  --surface: #24201c;
-  --surface-raised: #2a2520; /* window titlebar */
-  --surface-2: #2e2924;
-  --border: #3a342d;
-  --border-hover: #554c42;
-  --screen-border: #2a3328;
+  --screen: #0a0f0e; /* CHIP-8 display (also read by script.js) */
+  --bg: #13121f;
+  --bg-glass: rgba(19, 18, 31, 0.82);
+  --bg-overlay: rgba(19, 18, 31, 0.97);
+  --sunken: #171627; /* panels inset in the emulator window */
+  --surface: #1c1a2e;
+  --surface-raised: #211f35; /* window titlebar */
+  --surface-2: #25233b;
+  --border: #322f4d;
+  --border-hover: #4a4669;
+  --screen-border: #1f3a33;
 
   /* Text */
-  --ink: #f3ece1;
-  --ink-soft: #d1c7b8;
-  --muted: #a89e8f; /* ≥5.3:1 on every surface */
+  --ink: #f5f3ff;
+  --ink-soft: #d2cfe8;
+  --muted: #a5a1c4; /* ≥6:1 on every surface */
 
-  /* Primary action: a cream button, the lightest thing on the page */
-  --light: #f3ece1;
-  --light-hover: #e6dac8;
-  --on-light: #1b1815;
+  /* Primary action: white, the lightest thing on the page */
+  --light: #ffffff;
+  --light-hover: #e9e6fb;
+  --on-light: #13121f;
 
-  /* Signal */
-  --accent: #4cc391;
-  --accent-hover: #6ad3a6;
-  --accent-dim: rgba(76, 195, 145, 0.13);
-  --accent-line: rgba(76, 195, 145, 0.45);
-  --accent-faint: rgba(76, 195, 145, 0.05);
-  --accent-select: rgba(76, 195, 145, 0.3);
-  --accent-label: rgba(106, 211, 166, 0.85);
-  --amber: #e8b468;
-  --amber-dim: rgba(232, 180, 104, 0.12);
-  --amber-line: rgba(232, 180, 104, 0.38);
-  --blue: #8fb8e8;
+  /* Purple: interaction */
+  --accent: #b59cff;
+  --accent-hover: #c9b6ff;
+  --accent-dim: rgba(181, 156, 255, 0.12);
+  --accent-line: rgba(181, 156, 255, 0.42);
+  --accent-select: rgba(181, 156, 255, 0.32);
+
+  /* Emerald: the emulator and anything running */
+  --emerald: #34d399;
+  --emerald-hover: #5ee0b0;
+  --emerald-dim: rgba(52, 211, 153, 0.12);
+  --emerald-line: rgba(52, 211, 153, 0.45);
+  --emerald-faint: rgba(52, 211, 153, 0.045);
+  --emerald-label: rgba(94, 224, 176, 0.85);
+
+  /* Blue: secondary facts */
+  --blue: #8db6ff;
+
+  /* Ambient light at the top of every page */
+  --glow-purple: rgba(181, 156, 255, 0.24);
+  --glow-blue: rgba(127, 176, 255, 0.17);
+  --glow-emerald: rgba(52, 211, 153, 0.08);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -129,6 +140,11 @@ body {
   margin: 0;
   overflow-y: scroll;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 38rem at 6% -14%, var(--glow-purple), transparent 70%),
+    radial-gradient(52rem 34rem at 98% -8%, var(--glow-blue), transparent 70%),
+    radial-gradient(40rem 26rem at 70% 40rem, var(--glow-emerald), transparent 70%);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
@@ -205,6 +221,13 @@ a:focus-visible {
   background: var(--bg-glass);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
+  /* Clear at the top so the page's light runs under it; frosted once
+     content scrolls beneath */
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+.site-header.is-scrolled::before {
+  opacity: 1;
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border);
@@ -424,9 +447,9 @@ a:focus-visible {
   text-align: center;
 }
 .win-tab.is-active {
-  color: var(--accent-hover); /* lighter jade keeps AA on the tint */
-  border-color: var(--accent-line);
-  background: var(--accent-dim);
+  color: var(--emerald-hover); /* lighter emerald keeps AA on the tint */
+  border-color: var(--emerald-line);
+  background: var(--emerald-dim);
 }
 
 .kettle-toolbar {
@@ -470,9 +493,9 @@ a:focus-visible {
   border-color: var(--border-hover);
 }
 .rom-btn.is-active {
-  color: var(--accent-hover); /* lighter jade keeps AA on the tint */
-  border-color: var(--accent-line);
-  background: var(--accent-dim);
+  color: var(--emerald-hover); /* lighter emerald keeps AA on the tint */
+  border-color: var(--emerald-line);
+  background: var(--emerald-dim);
 }
 
 .kettle-body {
@@ -507,7 +530,7 @@ a:focus-visible {
   align-self: flex-end;
   line-height: 1;
   font-size: var(--fs-label);
-  color: var(--accent-label);
+  color: var(--emerald-label);
   pointer-events: none;
 }
 
@@ -533,10 +556,10 @@ a:focus-visible {
 }
 
 .state-running {
-  color: var(--accent);
+  color: var(--emerald);
 }
 .state-paused {
-  color: var(--amber);
+  color: var(--blue);
 }
 
 .cpu-regs {
@@ -553,7 +576,7 @@ a:focus-visible {
   font-weight: 600;
 }
 .cpu-regs strong.hi {
-  color: var(--accent);
+  color: var(--emerald);
 }
 
 .cpu-disasm {
@@ -580,7 +603,7 @@ a:focus-visible {
   min-height: 230px;
 }
 .zsh-terminal .prompt {
-  color: var(--accent);
+  color: var(--emerald);
 }
 .zsh-terminal .path {
   color: var(--blue);
@@ -589,7 +612,7 @@ a:focus-visible {
   color: var(--muted);
 }
 .zsh-terminal .ok {
-  color: var(--accent);
+  color: var(--emerald);
 }
 .zsh-terminal pre {
   margin-top: 8px;
@@ -616,7 +639,7 @@ a:focus-visible {
   color: var(--ink);
 }
 .kettle-footer a {
-  color: var(--accent);
+  color: var(--emerald);
 }
 
 /* =========================================================
@@ -696,7 +719,7 @@ a:focus-visible {
 }
 @media (hover: hover) and (pointer: fine) {
   .project:hover .project-shot {
-    border-color: var(--border-hover);
+    border-color: var(--accent-line);
   }
   .project:hover .project-shot img {
     transform: scale(1.025);
@@ -716,9 +739,9 @@ a:focus-visible {
   margin-bottom: 16px;
   padding: 4px 10px;
   font-size: var(--fs-label);
-  color: var(--amber);
-  background: var(--amber-dim);
-  border: 1px solid var(--amber-line);
+  color: var(--accent-hover);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
   border-radius: 6px;
 }
 
@@ -732,7 +755,7 @@ a:focus-visible {
   margin-bottom: 20px;
   font-family: var(--mono);
   font-size: var(--fs-meta);
-  color: var(--muted);
+  color: var(--blue);
 }
 
 .project-links {
@@ -785,7 +808,7 @@ a:focus-visible {
 .entry-org {
   display: block;
   font-size: var(--fs-ui);
-  color: var(--accent);
+  color: var(--blue);
   margin-top: 4px;
 }
 
@@ -900,7 +923,7 @@ a:focus-visible {
 .hero-email a,
 .footer-links a,
 .kettle-footer a {
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
   padding-bottom: 2px;
   transition:
     color 0.2s var(--ease),
