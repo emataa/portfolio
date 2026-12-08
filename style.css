@@ -1,5 +1,5 @@
 /* =========================================================
-   Portfolio — graphite and safety orange
+   Portfolio — warm espresso, cream and jade
    ========================================================= */
 
 /* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
@@ -39,38 +39,45 @@
 :root {
   color-scheme: dark;
 
-  /* Graphite ground, safety-orange signal. Orange is reserved for what
-     acts or runs: the primary action, links, focus, the current page and
-     the emulator's phosphor. Everything else stays graphite. */
+  /* Warm espresso ground, cream type, a soft jade signal. Jade marks what
+     acts or runs: links, focus, the current page and the emulator's
+     phosphor. Amber is the warm second voice for awards and paused state. */
 
   /* Surfaces, darkest to lightest */
-  --screen: #100c0a; /* CHIP-8 display (also read by script.js) */
-  --bg: #18191b;
-  --bg-glass: rgba(24, 25, 27, 0.84);
-  --bg-overlay: rgba(24, 25, 27, 0.97);
-  --sunken: #1c1d20; /* panels inset in the emulator window */
-  --surface: #222427;
-  --surface-raised: #26282b; /* window titlebar */
-  --surface-2: #2a2c30;
-  --border: #303236;
-  --border-hover: #4a4d52;
-  --screen-border: #2c221d;
+  --screen: #0f0e0b; /* CHIP-8 display (also read by script.js) */
+  --bg: #1b1815;
+  --bg-glass: rgba(27, 24, 21, 0.84);
+  --bg-overlay: rgba(27, 24, 21, 0.97);
+  --sunken: #1f1c18; /* panels inset in the emulator window */
+  --surface: #24201c;
+  --surface-raised: #2a2520; /* window titlebar */
+  --surface-2: #2e2924;
+  --border: #3a342d;
+  --border-hover: #554c42;
+  --screen-border: #2a3328;
 
   /* Text */
-  --ink: #eff0f1;
-  --ink-soft: #c2c4c8;
-  --muted: #9c9ea3; /* ≥5.3:1 on every surface */
-  --on-accent: #18191b;
+  --ink: #f3ece1;
+  --ink-soft: #d1c7b8;
+  --muted: #a89e8f; /* ≥5.3:1 on every surface */
+
+  /* Primary action: a cream button, the lightest thing on the page */
+  --light: #f3ece1;
+  --light-hover: #e6dac8;
+  --on-light: #1b1815;
 
   /* Signal */
-  --accent: #ff4a1f;
-  --accent-hover: #ff6a45;
-  --accent-dim: rgba(255, 74, 31, 0.12);
-  --accent-line: rgba(255, 74, 31, 0.45);
-  --accent-faint: rgba(255, 74, 31, 0.05);
-  --accent-select: rgba(255, 74, 31, 0.3);
-  --accent-label: rgba(255, 106, 69, 0.85);
-  --blue: #7cb4ff;
+  --accent: #4cc391;
+  --accent-hover: #6ad3a6;
+  --accent-dim: rgba(76, 195, 145, 0.13);
+  --accent-line: rgba(76, 195, 145, 0.45);
+  --accent-faint: rgba(76, 195, 145, 0.05);
+  --accent-select: rgba(76, 195, 145, 0.3);
+  --accent-label: rgba(106, 211, 166, 0.85);
+  --amber: #e8b468;
+  --amber-dim: rgba(232, 180, 104, 0.12);
+  --amber-line: rgba(232, 180, 104, 0.38);
+  --blue: #8fb8e8;
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -325,14 +332,14 @@ a:focus-visible {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--light);
+  color: var(--on-light);
+  border-color: var(--light);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--on-accent);
+  background: var(--light-hover);
+  border-color: var(--light-hover);
+  color: var(--on-light);
 }
 
 .btn-ghost {
@@ -422,7 +429,7 @@ a:focus-visible {
   text-align: center;
 }
 .win-tab.is-active {
-  color: var(--accent-hover); /* lighter orange keeps AA on the tint */
+  color: var(--accent-hover); /* lighter jade keeps AA on the tint */
   border-color: var(--accent-line);
   background: var(--accent-dim);
 }
@@ -468,7 +475,7 @@ a:focus-visible {
   border-color: var(--border-hover);
 }
 .rom-btn.is-active {
-  color: var(--accent-hover); /* lighter orange keeps AA on the tint */
+  color: var(--accent-hover); /* lighter jade keeps AA on the tint */
   border-color: var(--accent-line);
   background: var(--accent-dim);
 }
@@ -534,7 +541,7 @@ a:focus-visible {
   color: var(--accent);
 }
 .state-paused {
-  color: var(--ink-soft);
+  color: var(--amber);
 }
 
 .cpu-regs {
@@ -714,9 +721,9 @@ a:focus-visible {
   margin-bottom: 16px;
   padding: 4px 10px;
   font-size: var(--fs-label);
-  color: var(--accent-hover);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-line);
+  color: var(--amber);
+  background: var(--amber-dim);
+  border: 1px solid var(--amber-line);
   border-radius: 6px;
 }
 
@@ -783,7 +790,7 @@ a:focus-visible {
 .entry-org {
   display: block;
   font-size: var(--fs-ui);
-  color: var(--ink-soft);
+  color: var(--accent);
   margin-top: 4px;
 }
 
