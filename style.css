@@ -1,50 +1,88 @@
 /* =========================================================
-   Portfolio — Dark Systems Engineering Theme
+   Portfolio — graphite and safety orange
    ========================================================= */
+
+/* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
+@font-face {
+  font-family: "Chivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/chivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Chivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/chivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Chivo Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/chivo-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Chivo Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/chivo-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 :root {
   color-scheme: dark;
 
+  /* Graphite ground, safety-orange signal. Orange is reserved for what
+     acts or runs: the primary action, links, focus, the current page and
+     the emulator's phosphor. Everything else stays graphite. */
+
   /* Surfaces, darkest to lightest */
-  --screen: #050807; /* CHIP-8 display (also read by script.js) */
-  --bg: #0a0a0c;
-  --bg-glass: rgba(10, 10, 12, 0.82);
-  --bg-overlay: rgba(10, 10, 12, 0.96);
-  --sunken: #0d0d11; /* panels inset in the emulator window */
-  --surface: #111115;
-  --surface-raised: #141419; /* window titlebar */
-  --surface-2: #16161c;
-  --border: #22222a;
-  --border-hover: #363644;
-  --screen-border: #1b2822;
+  --screen: #100c0a; /* CHIP-8 display (also read by script.js) */
+  --bg: #18191b;
+  --bg-glass: rgba(24, 25, 27, 0.84);
+  --bg-overlay: rgba(24, 25, 27, 0.97);
+  --sunken: #1c1d20; /* panels inset in the emulator window */
+  --surface: #222427;
+  --surface-raised: #26282b; /* window titlebar */
+  --surface-2: #2a2c30;
+  --border: #303236;
+  --border-hover: #4a4d52;
+  --screen-border: #2c221d;
 
   /* Text */
-  --ink: #f4f4f6;
-  --ink-soft: #a1a1aa;
-  --muted: #84848d; /* ≥4.8:1 on every surface */
-  --on-light: #0a0a0c;
+  --ink: #eff0f1;
+  --ink-soft: #c2c4c8;
+  --muted: #9c9ea3; /* ≥5.3:1 on every surface */
+  --on-accent: #18191b;
 
-  /* Accents */
-  --emerald: #10b981;
-  --emerald-dim: rgba(16, 185, 129, 0.14);
-  --emerald-line: rgba(16, 185, 129, 0.5);
-  --emerald-faint: rgba(16, 185, 129, 0.04);
-  --emerald-select: rgba(16, 185, 129, 0.32);
-  --emerald-label: rgba(16, 185, 129, 0.8);
-  --amber: #f59e0b;
-  --amber-dim: rgba(245, 158, 11, 0.12);
-  --amber-line: rgba(245, 158, 11, 0.35);
-  --red: #ef4444;
-  --blue: #60a5fa;
-  --light: #ffffff;
-  --light-hover: #e4e4e7;
+  /* Signal */
+  --accent: #ff4a1f;
+  --accent-hover: #ff6a45;
+  --accent-dim: rgba(255, 74, 31, 0.12);
+  --accent-line: rgba(255, 74, 31, 0.45);
+  --accent-faint: rgba(255, 74, 31, 0.05);
+  --accent-select: rgba(255, 74, 31, 0.3);
+  --accent-label: rgba(255, 106, 69, 0.85);
+  --blue: #7cb4ff;
+
+  /* Window chrome keeps the macOS traffic lights */
+  --dot-red: #ff5f57;
+  --dot-amber: #febc2e;
+  --dot-green: #28c840;
 
   --max-width: 1180px;
   --header-h: 68px;
-  /* Type roles (16px root). Sans for all UI; mono only inside the emulator
-     window and for tech-stack lists, where it marks code and data. */
-  --fs-display: clamp(2.8rem, 6vw, 4.4rem);
-  --fs-page: clamp(2.5rem, 5.5vw, 3.75rem); /* inner page titles */
+  /* Type roles (16px root). Chivo for all UI; Chivo Mono only inside the
+     emulator window and for tech-stack lists, where it marks code and data. */
+  --fs-display: clamp(3.25rem, 8vw, 6rem);
+  --fs-page: clamp(2.75rem, 6.5vw, 4.5rem); /* inner page titles */
   --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
   --fs-h3: 1.25rem; /* 20px  card + entry titles */
   --fs-lead: 1.0625rem; /* 17px  hero claim, About prose, contact email */
@@ -54,10 +92,8 @@
   --fs-code: 0.8125rem; /* 13px  terminal, registers, disassembly */
   --fs-label: 0.75rem; /* 12px  floor: labels and emulator controls */
 
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --sans:
-    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  --mono: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Chivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* confident arrivals */
 }
@@ -73,12 +109,12 @@ html {
 }
 
 ::selection {
-  background: var(--emerald-select);
+  background: var(--accent-select);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--emerald);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -128,7 +164,7 @@ a {
 }
 a:hover,
 a:focus-visible {
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 .container {
@@ -179,7 +215,7 @@ a:focus-visible {
   color: var(--ink);
 }
 .brand strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 .brand span {
   color: var(--muted);
@@ -197,6 +233,11 @@ a:focus-visible {
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   color: var(--ink);
+}
+/* The current page carries the signal colour as a short rule under it */
+.site-nav a[aria-current="page"] {
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 8px;
 }
 
 .nav-toggle {
@@ -246,9 +287,9 @@ a:focus-visible {
 
 .hero-name {
   font-size: var(--fs-display);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
   color: var(--ink);
   margin-bottom: 22px;
 }
@@ -262,7 +303,7 @@ a:focus-visible {
 }
 .hero-claim strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .hero-actions {
@@ -276,21 +317,22 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--fs-meta);
-  font-weight: 600;
+  font-size: var(--fs-ui);
+  font-weight: 500;
   padding: 10px 18px;
   border-radius: 8px;
   border: 1px solid var(--border);
 }
 
 .btn-primary {
-  background: var(--light);
-  color: var(--on-light);
-  border-color: var(--light);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .btn-primary:hover {
-  background: var(--light-hover);
-  color: var(--on-light);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
 }
 
 .btn-ghost {
@@ -300,7 +342,7 @@ a:focus-visible {
 }
 .btn-ghost:hover {
   border-color: var(--border-hover);
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 .hero-email {
@@ -310,7 +352,7 @@ a:focus-visible {
   color: var(--muted);
 }
 .hero-email a:hover {
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -346,13 +388,13 @@ a:focus-visible {
   border-radius: 50%;
 }
 .dot--red {
-  background: var(--red);
+  background: var(--dot-red);
 }
 .dot--amber {
-  background: var(--amber);
+  background: var(--dot-amber);
 }
 .dot--green {
-  background: var(--emerald);
+  background: var(--dot-green);
 }
 
 .window-title {
@@ -380,9 +422,9 @@ a:focus-visible {
   text-align: center;
 }
 .win-tab.is-active {
-  color: var(--emerald);
-  border-color: var(--emerald-line);
-  background: var(--emerald-dim);
+  color: var(--accent-hover); /* lighter orange keeps AA on the tint */
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
 }
 
 .kettle-toolbar {
@@ -426,9 +468,9 @@ a:focus-visible {
   border-color: var(--border-hover);
 }
 .rom-btn.is-active {
-  color: var(--emerald);
-  border-color: var(--emerald-line);
-  background: var(--emerald-dim);
+  color: var(--accent-hover); /* lighter orange keeps AA on the tint */
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
 }
 
 .kettle-body {
@@ -463,7 +505,7 @@ a:focus-visible {
   align-self: flex-end;
   line-height: 1;
   font-size: var(--fs-label);
-  color: var(--emerald-label);
+  color: var(--accent-label);
   pointer-events: none;
 }
 
@@ -489,10 +531,10 @@ a:focus-visible {
 }
 
 .state-running {
-  color: var(--emerald);
+  color: var(--accent);
 }
 .state-paused {
-  color: var(--amber);
+  color: var(--ink-soft);
 }
 
 .cpu-regs {
@@ -509,7 +551,7 @@ a:focus-visible {
   font-weight: 600;
 }
 .cpu-regs strong.hi {
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 .cpu-disasm {
@@ -536,7 +578,7 @@ a:focus-visible {
   min-height: 230px;
 }
 .zsh-terminal .prompt {
-  color: var(--emerald);
+  color: var(--accent);
 }
 .zsh-terminal .path {
   color: var(--blue);
@@ -545,7 +587,7 @@ a:focus-visible {
   color: var(--muted);
 }
 .zsh-terminal .ok {
-  color: var(--emerald);
+  color: var(--accent);
 }
 .zsh-terminal pre {
   margin-top: 8px;
@@ -572,7 +614,7 @@ a:focus-visible {
   color: var(--ink);
 }
 .kettle-footer a {
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -589,9 +631,9 @@ a:focus-visible {
 .page-title {
   margin-bottom: 48px;
   font-size: var(--fs-page);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .section {
@@ -602,8 +644,8 @@ a:focus-visible {
 .section-title {
   margin-bottom: 40px;
   font-size: var(--fs-h2);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
 }
 
 /* =========================================================
@@ -662,8 +704,8 @@ a:focus-visible {
 .project-title {
   margin-bottom: 14px;
   font-size: var(--fs-h2);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
@@ -672,9 +714,9 @@ a:focus-visible {
   margin-bottom: 16px;
   padding: 4px 10px;
   font-size: var(--fs-label);
-  color: var(--amber);
-  background: var(--amber-dim);
-  border: 1px solid var(--amber-line);
+  color: var(--accent-hover);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
   border-radius: 6px;
 }
 
@@ -696,13 +738,13 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 8px 24px;
   font-size: var(--fs-ui);
-  font-weight: 600;
+  font-weight: 500;
 }
 .project-links a {
   color: var(--ink);
 }
 .project-links a:hover {
-  color: var(--emerald);
+  color: var(--accent);
 }
 
 /* =========================================================
@@ -734,13 +776,14 @@ a:focus-visible {
 
 .entry-title {
   font-size: var(--fs-h3);
-  font-weight: 700;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .entry-org {
   display: block;
   font-size: var(--fs-ui);
-  color: var(--emerald);
+  color: var(--ink-soft);
   margin-top: 4px;
 }
 
@@ -778,7 +821,7 @@ a:focus-visible {
 }
 .contact-line a {
   font-size: var(--fs-lead);
-  color: var(--emerald);
+  color: var(--accent);
 }
 .contact-links {
   display: flex;
@@ -833,6 +876,33 @@ a:focus-visible {
 .hero-intro > :nth-child(3) { --d: 100ms; }
 .hero-intro > :nth-child(4) { --d: 140ms; }
 .hero > .kettle-window { --d: 80ms; }
+
+/* Standalone text links draw an orange rule on hover */
+.project-links a,
+.contact-links a,
+.contact-line a,
+.hero-email a,
+.kettle-footer a {
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    color 0.2s var(--ease),
+    background-size 0.3s var(--ease-out);
+}
+.project-links a:hover,
+.contact-links a:hover,
+.contact-line a:hover,
+.hero-email a:hover,
+.kettle-footer a:hover {
+  background-size: 100% 1px;
+}
+
+/* Buttons step up a pixel under a mouse; the press scale below wins on click */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+}
 
 /* Press feedback: every pressable control acknowledges the press before
    the click lands. Tiny scale, fast ease-out; release retargets smoothly. */
@@ -1017,6 +1087,7 @@ a:focus-visible {
     display: inline-block;
     padding-block: 12px;
     margin-block: -12px;
+    background-position: left calc(100% - 10px);
   }
 }
 
@@ -1024,6 +1095,9 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .project-shot img {
     transition: none;
+  }
+  .btn:hover {
+    transform: none;
   }
   .nav-toggle span {
     transition: opacity 0.15s linear;

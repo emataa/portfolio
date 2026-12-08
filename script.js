@@ -309,9 +309,9 @@
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#050807"),
-    scanline: token("--emerald-faint", "rgba(16, 185, 129, 0.04)"),
-    pixel: token("--emerald", "#10b981"),
+    screen: token("--screen", "#100c0a"),
+    scanline: token("--accent-faint", "rgba(255, 74, 31, 0.05)"),
+    pixel: token("--accent", "#ff4a1f"),
   };
 
   const render = () => {
@@ -324,7 +324,7 @@
       ctx.fillRect(0, y * SCALE, canvas.width, 1);
     }
 
-    // Phosphor emerald active pixels
+    // Amber-orange phosphor: active pixels
     ctx.fillStyle = COLORS.pixel;
     for (let k = 0; k < m.px.length; k++) {
       if (m.px[k]) {
