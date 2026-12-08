@@ -36,12 +36,12 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="style.css?v=11" />
+    <link rel="stylesheet" href="style.css?v=13" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
       <div class="container header-inner">
-        <a href="#top" class="brand">
+        <a href="./" class="brand">
           <strong>Ken Emata</strong> <span>// systems & software</span>
         </a>
 
@@ -58,10 +58,9 @@
 
         <nav class="site-nav" id="primary-nav" aria-label="Primary">
           <ul>
-            <li><a href="#work" data-nav>Work</a></li>
-            <li><a href="#experience" data-nav>Experience</a></li>
-            <li><a href="#about" data-nav>About</a></li>
-            <li><a href="#contact" data-nav>Contact</a></li>
+            <li><a href="projects.html" data-nav>Projects</a></li>
+            <li><a href="experience.html" data-nav>Experience</a></li>
+            <li><a href="about.html" data-nav>About</a></li>
           </ul>
         </nav>
       </div>
@@ -81,7 +80,7 @@
           </p>
 
           <div class="hero-actions" data-reveal-child>
-            <a class="btn btn-primary" href="#work">Explore Work ↓</a>
+            <a class="btn btn-primary" href="projects.html">See projects →</a>
             <a
               class="btn btn-ghost"
               href="https://github.com/emataa"
@@ -282,264 +281,6 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
         </aside>
       </section>
 
-      <!-- ============ WORK ============ -->
-      <section id="work" class="section">
-        <h2 class="section-title">Work</h2>
-
-        <ol class="work-grid">
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">kettle</h3>
-              <a
-                class="card-link"
-                href="https://github.com/emataa/kettle"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-            <p class="card-body">
-              A cycle-accurate CHIP-8 interpreter and emulator written from
-              scratch in Rust. A core library handles the CPU, memory, 60Hz
-              timers, and display buffer, and a separate SDL2 frontend handles
-              the 15x-scaled window, keyboard input, and square-wave audio.
-            </p>
-            <p class="card-tech">Rust · SDL2 · Systems</p>
-          </li>
-
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">Cubic</h3>
-              <a
-                class="card-link"
-                href="https://playcubic.tech/"
-                target="_blank"
-                rel="noopener"
-                >Live / Source ↗</a
-              >
-            </div>
-            <div class="card-award">
-              ★ Winner — Best Design @ StormHacks 2026
-            </div>
-            <p class="card-body">
-              Two-player co-op puzzle game where one player walks on the outside
-              of a cube and the other is trapped inside. Solve puzzles across
-              all 6 faces together using proximity voice chat and an AI partner
-              for solo play.
-            </p>
-            <p class="card-tech">
-              TypeScript · Node.js · Phaser · WebRTC · Gemini
-            </p>
-          </li>
-
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">Cellar</h3>
-              <a
-                class="card-link"
-                href="https://github.com/emataa/cellar"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-            <p class="card-body">
-              A CLI password manager that generates and stores a unique password
-              per entry in a single encrypted file on disk. Everything is
-              protected with Argon2id key derivation and AES-256-GCM
-              authenticated encryption.
-            </p>
-            <p class="card-tech">
-              Python · Argon2id · AES-256-GCM · CLI
-            </p>
-          </li>
-
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">Connect Four</h3>
-              <a
-                class="card-link"
-                href="https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-            <p class="card-body">
-              A two-player Connect Four game communicating over a raw TCP
-              socket. A multithreaded server manages game state, move
-              validation, and win detection while broadcasting JSON updates to
-              tkinter GUI clients.
-            </p>
-            <p class="card-tech">
-              Python · Raw TCP Sockets · Multithreading · tkinter
-            </p>
-          </li>
-
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">Turtle Trips</h3>
-              <a
-                class="card-link"
-                href="https://github.com/ltanafranca1004/Turtle-Trips-AI"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-            <p class="card-body">
-              An AI-powered travel planner built at StormHacks 2025. Users enter
-              a destination and the app generates a custom itinerary using
-              Google Gemini, with Google Maps handling places, directions, and
-              geocoding.
-            </p>
-            <p class="card-tech">
-              Python · Flask · Gemini API · Google Maps
-            </p>
-          </li>
-
-          <li class="work-card">
-            <div class="card-top">
-              <h3 class="card-title">MarketMimic</h3>
-              <a
-                class="card-link"
-                href="https://github.com/munir-nuggets/CMPT276-project"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              >
-            </div>
-            <p class="card-body">
-              A web-based stock trading simulator for first-time investors.
-              Track up to 50 tickers on a custom watchlist, view interactive
-              historical price charts, and place simulated trades with virtual
-              currency.
-            </p>
-            <p class="card-tech">
-              Java · Spring · Maven · Docker · JS
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============ EXPERIENCE ============ -->
-      <section id="experience" class="section">
-        <h2 class="section-title">Experience</h2>
-
-        <ol class="experience-list">
-          <li class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="entry-title">QA Developer Intern</h3>
-                <span class="entry-org">Big Bazzaar — Remote</span>
-              </div>
-              <span class="entry-year">Oct 2026 – Present</span>
-            </div>
-            <ul class="entry-bullets">
-              <li>
-                Audited the front end of a React and Vite marketplace, finding
-                15 dependency vulnerabilities, 0 automated tests, and 40 pop-up
-                error alerts.
-              </li>
-              <li>
-                Ranked each issue by business impact and wrote a plain-language
-                audit for non-technical stakeholders, linking technical risks to
-                revenue and customer trust.
-              </li>
-              <li>
-                Developing a headless E2E test suite in Python (pytest,
-                Selenium) against a separate Supabase test project and Optty
-                payment sandbox, adding data-testid attributes and tests for
-                cart stock checks, /admin route protection, and blocked payment
-                widget scripts.
-              </li>
-            </ul>
-          </li>
-
-          <li class="exp-card">
-            <div class="exp-header">
-              <div>
-                <h3 class="entry-title">
-                  Classroom Facilitator / Curriculum Developer
-                </h3>
-                <span class="entry-org">STEMA Learning — Surrey, BC</span>
-              </div>
-              <span class="entry-year">Jun 2025 – Present</span>
-            </div>
-            <ul class="entry-bullets">
-              <li>
-                Designed and delivered technical curriculum for 30+ students
-                ages 4–13, translating programming and engineering fundamentals
-                into structured, age-appropriate lessons.
-              </li>
-              <li>
-                Built programming modules in Python, JavaScript, HTML/CSS, and
-                Scratch covering core concepts including loops, conditional
-                logic, and variables.
-              </li>
-              <li>
-                Engineered hands-on robotics lessons using U20 Pro and VEX GO
-                kits, focusing on mechanical assembly, structural stability, and
-                sensor integration.
-              </li>
-            </ul>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============ ABOUT ============ -->
-      <section id="about" class="section">
-        <h2 class="section-title">About</h2>
-        <div class="prose">
-          <p>
-            I'm a fourth-year CS student at Simon Fraser University who enjoys
-            figuring out how software works under the hood, especially operating
-            systems and low-level code. That drew me into my interest in
-            cybersecurity, specifically reverse engineering and binary
-            exploitation. Outside of class, I play a lot of CTFs and wargames
-            like OverTheWire and pwnable.kr, digging into how small bugs in C or
-            weak design choices turn into real exploits.
-          </p>
-
-          <p>
-            Even in my downtime, I like keeping up with the latest news in tech
-            and cybersecurity. Away from my desk, I coach youth basketball and
-            get into pickup runs whenever I can. I've been lifting for over four
-            years, and on weekends I like heading out to hike or backpack. At
-            home I've got my cat, Lucky, and wherever I go, I usually already
-            have the food spots figured out.
-          </p>
-        </div>
-      </section>
-
-      <!-- ============ CONTACT ============ -->
-      <section id="contact" class="section">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-card">
-          <p class="contact-line">
-            <a href="mailto:kea31@sfu.ca">kea31@sfu.ca</a>
-          </p>
-          <p class="contact-links">
-            <a
-              href="assets/kenneth-emata-resume.pdf"
-              target="_blank"
-              rel="noopener"
-              >Resume ↗</a
-            >
-            <span class="sep">·</span>
-            <a href="https://github.com/emataa" target="_blank" rel="noopener"
-              >GitHub ↗</a
-            >
-            <span class="sep">·</span>
-            <a
-              href="https://www.linkedin.com/in/kenemata/"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn ↗</a
-            >
-          </p>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">

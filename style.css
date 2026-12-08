@@ -44,6 +44,7 @@
   /* Type roles (16px root). Sans for all UI; mono only inside the emulator
      window and for tech-stack lists, where it marks code and data. */
   --fs-display: clamp(2.8rem, 6vw, 4.4rem);
+  --fs-page: clamp(2.5rem, 5.5vw, 3.75rem); /* inner page titles */
   --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
   --fs-h3: 1.25rem; /* 20px  card + entry titles */
   --fs-lead: 1.0625rem; /* 17px  hero claim, About prose, contact email */
@@ -146,12 +147,21 @@ a:focus-visible {
   left: 0;
   right: 0;
   height: var(--header-h);
-  background: var(--bg-glass);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
   z-index: 50;
   transition: border-color 0.2s var(--ease);
+}
+/* The frosted glass lives on a pseudo-element: a backdrop-filter on the
+   header itself would make it the containing block for the fixed mobile
+   menu, trapping the full-screen overlay inside the 68px bar. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-glass);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
 }
 .site-header.is-scrolled {
   border-bottom-color: var(--border);
@@ -185,7 +195,7 @@ a:focus-visible {
   color: var(--ink-soft);
 }
 .site-nav a:hover,
-.site-nav a.is-active {
+.site-nav a[aria-current="page"] {
   color: var(--ink);
 }
 
@@ -566,16 +576,28 @@ a:focus-visible {
 }
 
 /* =========================================================
-   Sections & 3-Column Work Card Grid
+   Pages & sections
    ========================================================= */
+
+/* Inner pages: the title sits where the hero's content would start */
+.page {
+  padding-top: calc(var(--header-h) + 64px);
+}
+.page-section {
+  padding-bottom: 84px;
+}
+.page-title {
+  margin-bottom: 48px;
+  font-size: var(--fs-page);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
 
 .section {
   padding: 84px 0;
   border-top: 1px solid var(--border);
 }
-
-
-
 
 .section-title {
   margin-bottom: 40px;
@@ -584,76 +606,103 @@ a:focus-visible {
   letter-spacing: -0.02em;
 }
 
+/* =========================================================
+   Projects: one row per project, the screenshot leads
+   ========================================================= */
 
-.work-grid {
+.project {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: center;
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: var(--header-h);
+}
+.project:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
-.work-card {
-  background: var(--surface);
+.project-shot {
+  display: block;
+  aspect-ratio: 28 / 15; /* the screenshots' own shape: nothing cropped from the sides */
+  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition:
-    border-color 0.2s var(--ease);
+  border-radius: 10px;
+  background: var(--sunken);
 }
-.work-card:hover {
-  border-color: var(--border-hover);
+.project-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s var(--ease-out);
+}
+/* Portrait capture: shown whole on its own app background */
+.project-shot--connect-four {
+  background: #0c172d;
+}
+.project-shot--connect-four img {
+  object-fit: contain;
+  object-position: center;
+}
+.project-shot--cubic img {
+  object-position: center 35%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .project-shot {
+    border-color: var(--border-hover);
+  }
+  .project:hover .project-shot img {
+    transform: scale(1.025);
+  }
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+.project-title {
   margin-bottom: 14px;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
-.card-title {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.card-link {
-  font-size: var(--fs-meta);
-  color: var(--ink-soft);
-}
-.card-link:hover {
-  color: var(--emerald);
-}
-
-.card-award {
+.project-award {
   display: inline-block;
-  align-self: flex-start;
+  margin-bottom: 16px;
+  padding: 4px 10px;
   font-size: var(--fs-label);
   color: var(--amber);
   background: var(--amber-dim);
   border: 1px solid var(--amber-line);
   border-radius: 6px;
-  padding: 4px 10px;
-  margin-bottom: 14px;
 }
 
-.card-body {
+.project-desc {
+  margin-bottom: 18px;
   color: var(--ink-soft);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  margin-bottom: 22px;
-  flex-grow: 1;
+  line-height: 1.65;
 }
 
-.card-tech {
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
+.project-tech {
+  margin-bottom: 20px;
   font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+}
+.project-links a {
+  color: var(--ink);
+}
+.project-links a:hover {
+  color: var(--emerald);
 }
 
 /* =========================================================
@@ -832,8 +881,9 @@ a:focus-visible {
     gap: 2.5rem;
     min-height: auto;
   }
-  .work-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .project {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
@@ -872,8 +922,14 @@ a:focus-visible {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-  .work-grid {
-    grid-template-columns: 1fr;
+  .page {
+    padding-top: calc(var(--header-h) + 36px);
+  }
+  .page-title {
+    margin-bottom: 32px;
+  }
+  .project {
+    padding: 40px 0;
   }
 
   .nav-toggle {
@@ -950,7 +1006,7 @@ a:focus-visible {
     min-height: 40px;
   }
   .brand,
-  .card-link,
+  .project-links a,
   .hero-email a,
   .contact-line a,
   .contact-links a,
@@ -963,6 +1019,9 @@ a:focus-visible {
 
 /* Last so it overrides the menu icon's morph transition above. */
 @media (prefers-reduced-motion: reduce) {
+  .project-shot img {
+    transition: none;
+  }
   .nav-toggle span {
     transition: opacity 0.15s linear;
   }
