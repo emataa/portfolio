@@ -88,7 +88,6 @@
   /* Ambient light at the top of every page */
   --glow-purple: rgba(181, 156, 255, 0.24);
   --glow-blue: rgba(127, 176, 255, 0.17);
-  --glow-emerald: rgba(52, 211, 153, 0.08);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -142,8 +141,7 @@ body {
   background-color: var(--bg);
   background-image:
     radial-gradient(60rem 38rem at 6% -14%, var(--glow-purple), transparent 70%),
-    radial-gradient(52rem 34rem at 98% -8%, var(--glow-blue), transparent 70%),
-    radial-gradient(40rem 26rem at 70% 40rem, var(--glow-emerald), transparent 70%);
+    radial-gradient(52rem 34rem at 98% -8%, var(--glow-blue), transparent 70%);
   background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--sans);
@@ -704,7 +702,7 @@ a:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.3s var(--ease-out);
 }
 /* Portrait capture: shown whole on its own app background */
 .project-shot--connect-four {
@@ -938,13 +936,6 @@ a:focus-visible {
   background-size: 100% 1px;
 }
 
-/* Buttons step up a pixel under a mouse; the press scale below wins on click */
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover {
-    transform: translateY(-1px);
-  }
-}
-
 /* Press feedback: every pressable control acknowledges the press before
    the click lands. Tiny scale, fast ease-out; release retargets smoothly. */
 .btn,
@@ -955,6 +946,13 @@ a:focus-visible {
   transition-property: color, background-color, border-color, transform;
   transition-duration: 0.16s;
   transition-timing-function: var(--ease-out);
+}
+/* Emulator tabs and ROMs flip colour instantly, like the terminal they sit
+   in: they switch by keyboard too, and a fade there reads as lag. Only the
+   press animates. */
+.rom-btn,
+.win-tab {
+  transition-property: transform;
 }
 .btn:active,
 .rom-btn:active,
@@ -1149,9 +1147,6 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .project-shot img {
     transition: none;
-  }
-  .btn:hover {
-    transform: none;
   }
   .nav-toggle span {
     transition: opacity 0.15s linear;

@@ -511,7 +511,7 @@
       // under reduced motion too).
       canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], {
         duration: 180,
-        easing: "ease-out",
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
       });
     });
   });
