@@ -615,13 +615,13 @@ a:focus-visible {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 48px;
   align-items: center;
-  padding: 56px 0;
-  border-top: 1px solid var(--border);
+  padding-bottom: 56px;
   scroll-margin-top: var(--header-h);
 }
-.project:first-child {
-  padding-top: 0;
-  border-top: 0;
+/* A rule between rows only, never above the first */
+.project + .project {
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
 }
 
 .project-shot {
@@ -929,7 +929,10 @@ a:focus-visible {
     margin-bottom: 32px;
   }
   .project {
-    padding: 40px 0;
+    padding-bottom: 40px;
+  }
+  .project + .project {
+    padding-top: 40px;
   }
 
   .nav-toggle {
