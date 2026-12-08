@@ -836,9 +836,23 @@ a:focus-visible {
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 28px 0 40px;
-  text-align: center;
   font-size: var(--fs-meta);
   color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.footer-links a {
+  color: var(--ink-soft);
 }
 
 /* =========================================================
@@ -882,6 +896,7 @@ a:focus-visible {
 .contact-links a,
 .contact-line a,
 .hero-email a,
+.footer-links a,
 .kettle-footer a {
   background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
   padding-bottom: 2px;
@@ -893,6 +908,7 @@ a:focus-visible {
 .contact-links a:hover,
 .contact-line a:hover,
 .hero-email a:hover,
+.footer-links a:hover,
 .kettle-footer a:hover {
   background-size: 100% 1px;
 }
@@ -1005,6 +1021,25 @@ a:focus-visible {
     padding-top: 40px;
   }
 
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  /* Hero actions: the primary takes its own row, the two links share one */
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    justify-content: center;
+  }
+  .hero-actions .btn-primary {
+    grid-column: 1 / -1;
+  }
+
   .nav-toggle {
     display: flex;
     z-index: 60;
@@ -1080,6 +1115,7 @@ a:focus-visible {
   }
   .brand,
   .project-links a,
+  .footer-links a,
   .hero-email a,
   .contact-line a,
   .contact-links a,
