@@ -36,7 +36,7 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="style.css?v=9" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -290,19 +290,19 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
 
       <!-- ============ 01 WORK ============ -->
       <section id="work" class="section">
-        <header class="section-head reveal" data-reveal>
-          <div class="section-head-left" data-reveal-child>
+        <header class="section-head">
+          <div class="section-head-left">
             <span class="section-num">01</span>
             <h2 class="section-title">Work</h2>
           </div>
-          <p class="section-blurb" data-reveal-child>
+          <p class="section-blurb">
             Selected systems & full-stack projects
           </p>
         </header>
 
         <ol class="work-grid">
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">kettle</h3>
               <a
                 class="card-link"
@@ -312,17 +312,17 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >GitHub ↗</a
               >
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               A cycle-accurate CHIP-8 interpreter and emulator written from
               scratch in Rust. A core library handles the CPU, memory, 60Hz
               timers, and display buffer, and a separate SDL2 frontend handles
               the 15x-scaled window, keyboard input, and square-wave audio.
             </p>
-            <p class="card-tech" data-reveal-child>Rust · SDL2 · Systems</p>
+            <p class="card-tech">Rust · SDL2 · Systems</p>
           </li>
 
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">Cubic</h3>
               <a
                 class="card-link"
@@ -332,22 +332,22 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >Live / Source ↗</a
               >
             </div>
-            <div class="card-award" data-reveal-child>
+            <div class="card-award">
               ★ Winner — Best Design @ StormHacks 2026
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               Two-player co-op puzzle game where one player walks on the outside
               of a cube and the other is trapped inside. Solve puzzles across
               all 6 faces together using proximity voice chat and an AI partner
               for solo play.
             </p>
-            <p class="card-tech" data-reveal-child>
+            <p class="card-tech">
               TypeScript · Node.js · Phaser · WebRTC · Gemini
             </p>
           </li>
 
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">Cellar</h3>
               <a
                 class="card-link"
@@ -357,19 +357,19 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >GitHub ↗</a
               >
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               A CLI password manager that generates and stores a unique password
               per entry in a single encrypted file on disk. Everything is
               protected with Argon2id key derivation and AES-256-GCM
               authenticated encryption.
             </p>
-            <p class="card-tech" data-reveal-child>
+            <p class="card-tech">
               Python · Argon2id · AES-256-GCM · CLI
             </p>
           </li>
 
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">Connect Four</h3>
               <a
                 class="card-link"
@@ -379,19 +379,19 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >GitHub ↗</a
               >
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               A two-player Connect Four game communicating over a raw TCP
               socket. A multithreaded server manages game state, move
               validation, and win detection while broadcasting JSON updates to
               tkinter GUI clients.
             </p>
-            <p class="card-tech" data-reveal-child>
+            <p class="card-tech">
               Python · Raw TCP Sockets · Multithreading · tkinter
             </p>
           </li>
 
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">Turtle Trips</h3>
               <a
                 class="card-link"
@@ -401,19 +401,19 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >GitHub ↗</a
               >
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               An AI-powered travel planner built at StormHacks 2025. Users enter
               a destination and the app generates a custom itinerary using
               Google Gemini, with Google Maps handling places, directions, and
               geocoding.
             </p>
-            <p class="card-tech" data-reveal-child>
+            <p class="card-tech">
               Python · Flask · Gemini API · Google Maps
             </p>
           </li>
 
-          <li class="work-card reveal" data-reveal>
-            <div class="card-top" data-reveal-child>
+          <li class="work-card">
+            <div class="card-top">
               <h3 class="card-title">MarketMimic</h3>
               <a
                 class="card-link"
@@ -423,13 +423,13 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
                 >GitHub ↗</a
               >
             </div>
-            <p class="card-body" data-reveal-child>
+            <p class="card-body">
               A web-based stock trading simulator for first-time investors.
               Track up to 50 tickers on a custom watchlist, view interactive
               historical price charts, and place simulated trades with virtual
               currency.
             </p>
-            <p class="card-tech" data-reveal-child>
+            <p class="card-tech">
               Java · Spring · Maven · Docker · JS
             </p>
           </li>
@@ -438,26 +438,26 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
 
       <!-- ============ 02 EXPERIENCE ============ -->
       <section id="experience" class="section">
-        <header class="section-head reveal" data-reveal>
-          <div class="section-head-left" data-reveal-child>
+        <header class="section-head">
+          <div class="section-head-left">
             <span class="section-num">02</span>
             <h2 class="section-title">Experience</h2>
           </div>
-          <p class="section-blurb" data-reveal-child>
+          <p class="section-blurb">
             QA engineering & teaching
           </p>
         </header>
 
         <ol class="experience-list">
-          <li class="exp-card reveal" data-reveal>
-            <div class="exp-header" data-reveal-child>
+          <li class="exp-card">
+            <div class="exp-header">
               <div>
                 <h3 class="entry-title">QA Developer Intern</h3>
                 <span class="entry-org">Big Bazzaar — Remote</span>
               </div>
               <span class="entry-year">Oct 2026 – Present</span>
             </div>
-            <ul class="entry-bullets" data-reveal-child>
+            <ul class="entry-bullets">
               <li>
                 Audited the front end of a React and Vite marketplace, finding
                 15 dependency vulnerabilities, 0 automated tests, and 40 pop-up
@@ -478,8 +478,8 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
             </ul>
           </li>
 
-          <li class="exp-card reveal" data-reveal>
-            <div class="exp-header" data-reveal-child>
+          <li class="exp-card">
+            <div class="exp-header">
               <div>
                 <h3 class="entry-title">
                   Classroom Facilitator / Curriculum Developer
@@ -488,7 +488,7 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
               </div>
               <span class="entry-year">Jun 2025 – Present</span>
             </div>
-            <ul class="entry-bullets" data-reveal-child>
+            <ul class="entry-bullets">
               <li>
                 Designed and delivered technical curriculum for 30+ students
                 ages 4–13, translating programming and engineering fundamentals
@@ -511,15 +511,15 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
 
       <!-- ============ 03 ABOUT ============ -->
       <section id="about" class="section">
-        <header class="section-head reveal" data-reveal>
-          <div class="section-head-left" data-reveal-child>
+        <header class="section-head">
+          <div class="section-head-left">
             <span class="section-num">03</span>
             <h2 class="section-title">About</h2>
           </div>
-          <p class="section-blurb" data-reveal-child>Background & interests</p>
+          <p class="section-blurb">Background & interests</p>
         </header>
-        <div class="prose reveal" data-reveal>
-          <p data-reveal-child>
+        <div class="prose">
+          <p>
             I'm a fourth-year CS student at Simon Fraser University who enjoys
             figuring out how software works under the hood, especially operating
             systems and low-level code. That drew me into my interest in
@@ -529,7 +529,7 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
             weak design choices turn into real exploits.
           </p>
 
-          <p data-reveal-child>
+          <p>
             Even in my downtime, I like keeping up with the latest news in tech
             and cybersecurity. Away from my desk, I coach youth basketball and
             get into pickup runs whenever I can. I've been lifting for over four
@@ -542,18 +542,18 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
 
       <!-- ============ 04 CONTACT ============ -->
       <section id="contact" class="section">
-        <header class="section-head reveal" data-reveal>
-          <div class="section-head-left" data-reveal-child>
+        <header class="section-head">
+          <div class="section-head-left">
             <span class="section-num">04</span>
             <h2 class="section-title">Contact</h2>
           </div>
-          <p class="section-blurb" data-reveal-child>Get in touch</p>
+          <p class="section-blurb">Get in touch</p>
         </header>
-        <div class="contact-card reveal" data-reveal>
-          <p class="contact-line" data-reveal-child>
+        <div class="contact-card">
+          <p class="contact-line">
             <a href="mailto:kea31@sfu.ca">kea31@sfu.ca</a>
           </p>
-          <p class="contact-links" data-reveal-child>
+          <p class="contact-links">
             <a
               href="assets/kenneth-emata-resume.pdf"
               target="_blank"
@@ -582,6 +582,6 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
       </div>
     </footer>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=9"></script>
   </body>
 </html>
