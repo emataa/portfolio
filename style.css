@@ -16,7 +16,6 @@
   --surface-2: #16161c;
   --border: #22222a;
   --border-hover: #363644;
-  --grid-dot: #1e1e26;
   --screen-border: #1b2822;
 
   /* Text */
@@ -86,8 +85,6 @@ body {
   margin: 0;
   overflow-y: scroll;
   background-color: var(--bg);
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--fs-body);
@@ -234,34 +231,8 @@ a:focus-visible {
   align-items: flex-start;
 }
 
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: var(--fs-meta);
-  color: var(--ink-soft);
-  margin-bottom: 24px;
-}
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 10px var(--emerald);
-}
 
-.eyebrow {
-  font-size: var(--fs-label);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
-}
 
 .hero-name {
   font-size: var(--fs-display);
@@ -300,10 +271,6 @@ a:focus-visible {
   padding: 10px 18px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  transition:
-    color 0.18s var(--ease),
-    background-color 0.18s var(--ease),
-    border-color 0.18s var(--ease);
 }
 
 .btn-primary {
@@ -442,9 +409,6 @@ a:focus-visible {
   font-family: var(--mono);
   font-size: var(--fs-label);
   cursor: pointer;
-  transition:
-    color 0.15s var(--ease),
-    border-color 0.15s var(--ease);
 }
 .rom-btn:hover,
 .ctrl-btn:hover {
@@ -610,38 +574,16 @@ a:focus-visible {
   border-top: 1px solid var(--border);
 }
 
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 40px;
-}
 
-.section-head-left {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
 
-.section-num {
-  font-variant-numeric: tabular-nums;
-  font-size: var(--fs-ui);
-  font-weight: 600;
-  color: var(--emerald);
-}
 
 .section-title {
+  margin-bottom: 40px;
   font-size: var(--fs-h2);
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.section-blurb {
-  font-size: var(--fs-meta);
-  color: var(--ink-soft);
-}
 
 .work-grid {
   display: grid;
@@ -838,12 +780,29 @@ a:focus-visible {
     transform: none;
   }
 }
-.hero-intro > :nth-child(2) { --d: 40ms; }
-.hero-intro > :nth-child(3) { --d: 80ms; }
-.hero-intro > :nth-child(4) { --d: 120ms; }
-.hero-intro > :nth-child(5) { --d: 160ms; }
-.hero-intro > :nth-child(6) { --d: 200ms; }
-.hero > .kettle-window { --d: 120ms; }
+.hero-intro > :nth-child(2) { --d: 50ms; }
+.hero-intro > :nth-child(3) { --d: 100ms; }
+.hero-intro > :nth-child(4) { --d: 140ms; }
+.hero > .kettle-window { --d: 80ms; }
+
+/* Press feedback: every pressable control acknowledges the press before
+   the click lands. Tiny scale, fast ease-out; release retargets smoothly. */
+.btn,
+.rom-btn,
+.ctrl-btn,
+.win-tab,
+.nav-toggle {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 0.16s;
+  transition-timing-function: var(--ease-out);
+}
+.btn:active,
+.rom-btn:active,
+.ctrl-btn:active,
+.win-tab:active,
+.nav-toggle:active {
+  transform: scale(0.97);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -857,6 +816,13 @@ a:focus-visible {
   .js .reveal [data-reveal-child] {
     transform: none;
     transition: opacity 0.2s linear;
+  }
+  .btn:active,
+  .rom-btn:active,
+  .ctrl-btn:active,
+  .win-tab:active,
+  .nav-toggle:active {
+    transform: none;
   }
 }
 
@@ -929,8 +895,8 @@ a:focus-visible {
     pointer-events: none;
     /* visibility flips after the fade so closed links leave the tab order */
     transition:
-      opacity 0.3s var(--ease),
-      visibility 0s linear 0.3s;
+      opacity 0.2s var(--ease),
+      visibility 0s linear 0.2s;
     z-index: 55;
   }
   .site-nav.is-open {
