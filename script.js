@@ -19,21 +19,31 @@
   const navToggle = document.getElementById("navToggle");
   const siteNav = document.getElementById("primary-nav");
   if (navToggle && siteNav) {
-    navToggle.addEventListener("click", () => {
-      const open = !siteNav.classList.contains("is-open");
+    // Content behind the open overlay is made inert so focus stays in the menu.
+    const behind = [document.querySelector("main"), document.querySelector(".site-footer")];
+    const setNav = (open, { returnFocus = false } = {}) => {
       siteNav.classList.toggle("is-open", open);
       navToggle.classList.toggle("is-active", open);
       navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       document.body.style.overflow = open ? "hidden" : "";
-    });
+      behind.forEach((el) => el && (el.inert = open));
+      if (returnFocus) navToggle.focus();
+    };
+    const isOpen = () => siteNav.classList.contains("is-open");
+
+    navToggle.addEventListener("click", () => setNav(!isOpen()));
     // Close nav when a link is tapped
     siteNav.querySelectorAll("a[data-nav]").forEach((link) => {
-      link.addEventListener("click", () => {
-        siteNav.classList.remove("is-open");
-        navToggle.classList.remove("is-active");
-        navToggle.setAttribute("aria-expanded", "false");
-        document.body.style.overflow = "";
-      });
+      link.addEventListener("click", () => setNav(false));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) setNav(false, { returnFocus: true });
+    });
+    // Don't leave the page locked if the viewport grows past the mobile layout.
+    const desktop = window.matchMedia("(min-width: 681px)");
+    desktop.addEventListener("change", (e) => {
+      if (e.matches && isOpen()) setNav(false);
     });
   }
 
@@ -57,18 +67,38 @@
   }
 
   // 4. Window Tabs (CHIP-8 VM vs zsh // inspect)
-  const tabBtns = document.querySelectorAll("[data-tab-target]");
+  const tabBtns = [...document.querySelectorAll("[data-tab-target]")];
   const paneVm = document.getElementById("pane-vm");
   const paneZsh = document.getElementById("pane-zsh");
 
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.getAttribute("data-tab-target");
-      tabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      if (paneVm && paneZsh) {
-        paneVm.hidden = target !== "vm";
-        paneZsh.hidden = target !== "zsh";
-      }
+  const selectTab = (btn, { focus = false } = {}) => {
+    const target = btn.getAttribute("data-tab-target");
+    tabBtns.forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1; // roving tabindex: one tab stop for the list
+    });
+    if (paneVm && paneZsh) {
+      paneVm.hidden = target !== "vm";
+      paneZsh.hidden = target !== "zsh";
+    }
+    if (focus) btn.focus();
+  };
+
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      const last = tabBtns.length - 1;
+      const next = {
+        ArrowRight: idx === last ? 0 : idx + 1,
+        ArrowLeft: idx === 0 ? last : idx - 1,
+        Home: 0,
+        End: last,
+      }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      selectTab(tabBtns[next], { focus: true });
     });
   });
 
@@ -397,7 +427,14 @@
   romBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-rom");
-      romBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      romBtns.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      canvas.setAttribute(
+        "aria-label",
+        `CHIP-8 emulator display running ${btn.textContent.trim()}`,
+      );
       load(ROMS[key] || ROMS.invaders);
       render();
       telemetry();
