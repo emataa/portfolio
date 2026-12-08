@@ -3,18 +3,43 @@
    ========================================================= */
 
 :root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --screen: #050807; /* CHIP-8 display (also read by script.js) */
   --bg: #0a0a0c;
+  --bg-glass: rgba(10, 10, 12, 0.82);
+  --bg-overlay: rgba(10, 10, 12, 0.96);
+  --sunken: #0d0d11; /* panels inset in the emulator window */
   --surface: #111115;
+  --surface-raised: #141419; /* window titlebar */
   --surface-2: #16161c;
   --border: #22222a;
   --border-hover: #363644;
+  --grid-dot: #1e1e26;
+  --screen-border: #1b2822;
+
+  /* Text */
   --ink: #f4f4f6;
   --ink-soft: #a1a1aa;
-  --muted: #71717a;
+  --muted: #84848d; /* ≥4.8:1 on every surface */
+  --on-light: #0a0a0c;
+
+  /* Accents */
   --emerald: #10b981;
   --emerald-dim: rgba(16, 185, 129, 0.14);
+  --emerald-line: rgba(16, 185, 129, 0.5);
+  --emerald-faint: rgba(16, 185, 129, 0.04);
+  --emerald-select: rgba(16, 185, 129, 0.32);
+  --emerald-label: rgba(16, 185, 129, 0.8);
   --amber: #f59e0b;
   --amber-dim: rgba(245, 158, 11, 0.12);
+  --amber-line: rgba(245, 158, 11, 0.35);
+  --red: #ef4444;
+  --blue: #60a5fa;
+  --light: #ffffff;
+  --light-hover: #e4e4e7;
+
   --max-width: 1180px;
   --header-h: 68px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -32,20 +57,24 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-color: var(--border-hover) var(--bg);
 }
-html::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
+
+::selection {
+  background: var(--emerald-select);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
 }
 
 body {
   margin: 0;
   overflow-y: scroll;
   background-color: var(--bg);
-  background-image: radial-gradient(#1e1e26 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 24px 24px;
   color: var(--ink);
   font-family: var(--sans);
@@ -98,7 +127,7 @@ a:focus-visible {
   left: 0;
   right: 0;
   height: var(--header-h);
-  background: rgba(10, 10, 12, 0.82);
+  background: var(--bg-glass);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
@@ -250,20 +279,24 @@ a:focus-visible {
   padding: 10px 18px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  transition: all 0.18s var(--ease);
+  transition:
+    color 0.18s var(--ease),
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease);
 }
 .btn:hover {
   transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: #ffffff;
-  color: #0a0a0c;
-  border-color: #ffffff;
+  background: var(--light);
+  color: var(--on-light);
+  border-color: var(--light);
 }
 .btn-primary:hover {
-  background: #e4e4e7;
-  color: #0a0a0c;
+  background: var(--light-hover);
+  color: var(--on-light);
 }
 
 .btn-ghost {
@@ -306,7 +339,7 @@ a:focus-visible {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  background: #141419;
+  background: var(--surface-raised);
   border-bottom: 1px solid var(--border);
 }
 
@@ -320,13 +353,13 @@ a:focus-visible {
   border-radius: 50%;
 }
 .dot--red {
-  background: #ef4444;
+  background: var(--red);
 }
 .dot--amber {
-  background: #f59e0b;
+  background: var(--amber);
 }
 .dot--green {
-  background: #10b981;
+  background: var(--emerald);
 }
 
 .window-title {
@@ -355,7 +388,7 @@ a:focus-visible {
 }
 .win-tab.is-active {
   color: var(--emerald);
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: var(--emerald-line);
   background: var(--emerald-dim);
 }
 
@@ -393,7 +426,9 @@ a:focus-visible {
   font-family: var(--mono);
   font-size: 0.72rem;
   cursor: pointer;
-  transition: all 0.15s var(--ease);
+  transition:
+    color 0.15s var(--ease),
+    border-color 0.15s var(--ease);
 }
 .rom-btn:hover,
 .ctrl-btn:hover {
@@ -402,7 +437,7 @@ a:focus-visible {
 }
 .rom-btn.is-active {
   color: var(--emerald);
-  border-color: rgba(16, 185, 129, 0.5);
+  border-color: var(--emerald-line);
   background: var(--emerald-dim);
 }
 
@@ -415,8 +450,8 @@ a:focus-visible {
 
 .kettle-screen-wrap {
   position: relative;
-  background: #050807;
-  border: 1px solid #1b2822;
+  background: var(--screen);
+  border: 1px solid var(--screen-border);
   border-radius: 8px;
   padding: 10px;
   display: flex;
@@ -437,12 +472,12 @@ a:focus-visible {
   right: 10px;
   bottom: 6px;
   font-size: 0.64rem;
-  color: rgba(16, 185, 129, 0.65);
+  color: var(--emerald-label);
   pointer-events: none;
 }
 
 .kettle-cpu {
-  background: #0d0d11;
+  background: var(--sunken);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 12px;
@@ -504,7 +539,7 @@ a:focus-visible {
 
 .zsh-terminal {
   padding: 20px;
-  background: #0b0b0e;
+  background: var(--sunken);
   font-size: 0.78rem;
   line-height: 1.7;
   min-height: 230px;
@@ -513,7 +548,7 @@ a:focus-visible {
   color: var(--emerald);
 }
 .zsh-terminal .path {
-  color: #60a5fa;
+  color: var(--blue);
 }
 .zsh-terminal .dim {
   color: var(--muted);
@@ -534,7 +569,7 @@ a:focus-visible {
 .kettle-footer {
   padding: 10px 16px;
   border-top: 1px solid var(--border);
-  background: #0e0e12;
+  background: var(--sunken);
   font-size: 0.72rem;
   color: var(--muted);
   display: flex;
@@ -646,7 +681,7 @@ a:focus-visible {
   font-size: 0.72rem;
   color: var(--amber);
   background: var(--amber-dim);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  border: 1px solid var(--amber-line);
   border-radius: 6px;
   padding: 4px 10px;
   margin-bottom: 14px;
@@ -807,7 +842,7 @@ a:focus-visible {
   .site-nav {
     position: fixed;
     inset: 0;
-    background: rgba(10, 10, 12, 0.96);
+    background: var(--bg-overlay);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     display: flex;
