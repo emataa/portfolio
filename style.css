@@ -224,11 +224,6 @@ a:focus-visible {
 .brand strong {
   font-weight: 600;
 }
-.brand span {
-  color: var(--muted);
-  font-weight: 400;
-}
-
 .site-nav ul {
   display: flex;
   gap: 28px;
@@ -1099,13 +1094,6 @@ a:focus-visible {
   }
   .nav-toggle span {
     transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
-  }
-}
-
-@media (max-width: 359px) {
-  /* The tagline wraps the header onto two lines at this width */
-  .brand span {
-    display: none;
   }
 }
 
