@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About // Ken Emata</title>
+    <meta
+      name="description"
+      content="About Ken Emata, fourth-year CS student at SFU, and how to get in touch."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About // Ken Emata" />
+    <meta
+      property="og:description"
+      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+    />
+    <meta property="og:url" content="https://kenemata.com/about.html" />
+    <meta
+      property="og:image"
+      content="https://kenemata.com/assets/og-image.png"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="About // Ken Emata" />
+    <meta
+      name="twitter:description"
+      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+    />
+    <meta
+      name="twitter:image"
+      content="https://kenemata.com/assets/og-image.png"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="style.css?v=13" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="./" class="brand">
+          <strong>Ken Emata</strong> <span>// systems & software</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="projects.html" data-nav>Projects</a></li>
+            <li><a href="experience.html" data-nav>Experience</a></li>
+            <li><a href="about.html" data-nav aria-current="page">About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container page">
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="page-section">
+        <h1 class="page-title">About</h1>
+        <div class="prose">
+          <p>
+            I'm a fourth-year CS student at Simon Fraser University who enjoys
+            figuring out how software works under the hood, especially operating
+            systems and low-level code. That drew me into my interest in
+            cybersecurity, specifically reverse engineering and binary
+            exploitation. Outside of class, I play a lot of CTFs and wargames
+            like OverTheWire and pwnable.kr, digging into how small bugs in C or
+            weak design choices turn into real exploits.
+          </p>
+
+          <p>
+            Even in my downtime, I like keeping up with the latest news in tech
+            and cybersecurity. Away from my desk, I coach youth basketball and
+            get into pickup runs whenever I can. I've been lifting for over four
+            years, and on weekends I like heading out to hike or backpack. At
+            home I've got my cat, Lucky, and wherever I go, I usually already
+            have the food spots figured out.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-card">
+          <p class="contact-line">
+            <a href="mailto:kea31@sfu.ca">kea31@sfu.ca</a>
+          </p>
+          <p class="contact-links">
+            <a
+              href="assets/kenneth-emata-resume.pdf"
+              target="_blank"
+              rel="noopener"
+              >Resume ↗</a
+            >
+            <span class="sep">·</span>
+            <a href="https://github.com/emataa" target="_blank" rel="noopener"
+              >GitHub ↗</a
+            >
+            <span class="sep">·</span>
+            <a
+              href="https://www.linkedin.com/in/kenemata/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn ↗</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Ken Emata</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+  </body>
+</html>

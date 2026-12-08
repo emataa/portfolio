@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experience // Ken Emata</title>
+    <meta
+      name="description"
+      content="Ken Emata: QA developer intern at Big Bazzaar and curriculum developer at STEMA Learning."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Experience // Ken Emata" />
+    <meta
+      property="og:description"
+      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+    />
+    <meta property="og:url" content="https://kenemata.com/experience.html" />
+    <meta
+      property="og:image"
+      content="https://kenemata.com/assets/og-image.png"
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Experience // Ken Emata" />
+    <meta
+      name="twitter:description"
+      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+    />
+    <meta
+      name="twitter:image"
+      content="https://kenemata.com/assets/og-image.png"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="style.css?v=13" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a href="./" class="brand">
+          <strong>Ken Emata</strong> <span>// systems & software</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="projects.html" data-nav>Projects</a></li>
+            <li><a href="experience.html" data-nav aria-current="page">Experience</a></li>
+            <li><a href="about.html" data-nav>About</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container page">
+      <!-- ============ EXPERIENCE ============ -->
+      <section id="experience" class="page-section">
+        <h1 class="page-title">Experience</h1>
+
+        <ol class="experience-list">
+          <li class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h2 class="entry-title">QA Developer Intern</h2>
+                <span class="entry-org">Big Bazzaar — Remote</span>
+              </div>
+              <span class="entry-year">Oct 2026 – Present</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>
+                Audited the front end of a React and Vite marketplace, finding
+                15 dependency vulnerabilities, 0 automated tests, and 40 pop-up
+                error alerts.
+              </li>
+              <li>
+                Ranked each issue by business impact and wrote a plain-language
+                audit for non-technical stakeholders, linking technical risks to
+                revenue and customer trust.
+              </li>
+              <li>
+                Developing a headless E2E test suite in Python (pytest,
+                Selenium) against a separate Supabase test project and Optty
+                payment sandbox, adding data-testid attributes and tests for
+                cart stock checks, /admin route protection, and blocked payment
+                widget scripts.
+              </li>
+            </ul>
+          </li>
+
+          <li class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h2 class="entry-title">Classroom Facilitator / Curriculum Developer</h2>
+                <span class="entry-org">STEMA Learning — Surrey, BC</span>
+              </div>
+              <span class="entry-year">Jun 2025 – Present</span>
+            </div>
+            <ul class="entry-bullets">
+              <li>
+                Designed and delivered technical curriculum for 30+ students
+                ages 4–13, translating programming and engineering fundamentals
+                into structured, age-appropriate lessons.
+              </li>
+              <li>
+                Built programming modules in Python, JavaScript, HTML/CSS, and
+                Scratch covering core concepts including loops, conditional
+                logic, and variables.
+              </li>
+              <li>
+                Engineered hands-on robotics lessons using U20 Pro and VEX GO
+                kits, focusing on mechanical assembly, structural stability, and
+                sensor integration.
+              </li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Ken Emata</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=9"></script>
+  </body>
+</html>
