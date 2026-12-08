@@ -42,7 +42,8 @@
 
   --max-width: 1180px;
   --header-h: 68px;
-  /* Type roles (16px root). Mono is reserved for labels, code and data. */
+  /* Type roles (16px root). Sans for all UI; mono only inside the emulator
+     window and for tech-stack lists, where it marks code and data. */
   --fs-display: clamp(2.8rem, 6vw, 4.4rem);
   --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
   --fs-h3: 1.25rem; /* 20px  card + entry titles */
@@ -167,7 +168,6 @@ a:focus-visible {
 }
 
 .brand {
-  font-family: var(--mono);
   font-size: var(--fs-ui);
   color: var(--ink);
 }
@@ -184,7 +184,6 @@ a:focus-visible {
   gap: 28px;
 }
 .site-nav a {
-  font-family: var(--mono);
   font-size: var(--fs-ui);
   color: var(--ink-soft);
 }
@@ -243,7 +242,6 @@ a:focus-visible {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--ink-soft);
   margin-bottom: 24px;
@@ -258,7 +256,6 @@ a:focus-visible {
 }
 
 .eyebrow {
-  font-family: var(--mono);
   font-size: var(--fs-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -298,7 +295,6 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--mono);
   font-size: var(--fs-meta);
   font-weight: 600;
   padding: 10px 18px;
@@ -337,7 +333,6 @@ a:focus-visible {
 }
 
 .hero-email {
-  font-family: var(--mono);
   font-size: var(--fs-meta);
 }
 .hero-email a {
@@ -637,7 +632,7 @@ a:focus-visible {
 }
 
 .section-num {
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-ui);
   font-weight: 600;
   color: var(--emerald);
@@ -650,7 +645,6 @@ a:focus-visible {
 }
 
 .section-blurb {
-  font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--ink-soft);
 }
@@ -691,14 +685,12 @@ a:focus-visible {
 }
 
 .card-title {
-  font-family: var(--mono);
   font-size: var(--fs-h3);
   font-weight: 700;
   color: var(--ink);
 }
 
 .card-link {
-  font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--ink-soft);
 }
@@ -709,7 +701,6 @@ a:focus-visible {
 .card-award {
   display: inline-block;
   align-self: flex-start;
-  font-family: var(--mono);
   font-size: var(--fs-label);
   color: var(--amber);
   background: var(--amber-dim);
@@ -769,14 +760,13 @@ a:focus-visible {
 
 .entry-org {
   display: block;
-  font-family: var(--mono);
   font-size: var(--fs-ui);
   color: var(--emerald);
   margin-top: 4px;
 }
 
 .entry-year {
-  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-meta);
   color: var(--muted);
 }
@@ -806,7 +796,6 @@ a:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  font-family: var(--mono);
 }
 .contact-line a {
   font-size: var(--fs-lead);
@@ -826,7 +815,6 @@ a:focus-visible {
   border-top: 1px solid var(--border);
   padding: 28px 0 40px;
   text-align: center;
-  font-family: var(--mono);
   font-size: var(--fs-meta);
   color: var(--muted);
 }
