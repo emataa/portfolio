@@ -59,6 +59,7 @@
     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* confident arrivals */
 }
 
 *,
@@ -68,7 +69,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-color: var(--border-hover) var(--bg);
 }
 
@@ -303,13 +303,7 @@ a:focus-visible {
   transition:
     color 0.18s var(--ease),
     background-color 0.18s var(--ease),
-    border-color 0.18s var(--ease),
-    transform 0.18s var(--ease);
-}
-@media (hover: hover) {
-  .btn:hover {
-    transform: translateY(-1px);
-  }
+    border-color 0.18s var(--ease);
 }
 
 .btn-primary {
@@ -664,16 +658,10 @@ a:focus-visible {
   flex-direction: column;
   justify-content: space-between;
   transition:
-    border-color 0.2s var(--ease),
-    transform 0.2s var(--ease);
+    border-color 0.2s var(--ease);
 }
 .work-card:hover {
   border-color: var(--border-hover);
-}
-@media (hover: hover) {
-  .work-card:hover {
-    transform: translateY(-2px);
-  }
 }
 
 .card-top {
@@ -820,20 +808,43 @@ a:focus-visible {
 }
 
 /* =========================================================
-   Reveal-on-scroll & Responsive Breakpoints
+   Motion & Responsive Breakpoints
    ========================================================= */
 
-/* Hidden only when JS is running, so the page never renders blank. */
+/* Hero entrance: the only scripted entrance on the page. Content is hidden
+   only while JS runs, so the page never renders blank. A short stagger down
+   the intro column, the emulator window arriving alongside it. */
 .js .reveal [data-reveal-child] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(10px);
   transition:
-    opacity 0.55s var(--ease),
-    transform 0.55s var(--ease);
+    opacity 0.5s var(--ease-out) var(--d, 0ms),
+    transform 0.6s var(--ease-out) var(--d, 0ms);
 }
 .js .reveal.is-visible [data-reveal-child] {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+.hero-intro > :nth-child(2) { --d: 40ms; }
+.hero-intro > :nth-child(3) { --d: 80ms; }
+.hero-intro > :nth-child(4) { --d: 120ms; }
+.hero-intro > :nth-child(5) { --d: 160ms; }
+.hero-intro > :nth-child(6) { --d: 200ms; }
+.hero > .kettle-window { --d: 120ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion: no spatial movement. The hero fades in place, quickly;
+   colour and opacity state changes stay so feedback remains legible. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal [data-reveal-child] {
+    transform: none;
+    transition: opacity 0.2s linear;
+  }
 }
 
 @media (max-width: 980px) {
@@ -968,5 +979,12 @@ a:focus-visible {
     display: inline-block;
     padding-block: 12px;
     margin-block: -12px;
+  }
+}
+
+/* Last so it overrides the menu icon's morph transition above. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle span {
+    transition: opacity 0.15s linear;
   }
 }

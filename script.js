@@ -386,6 +386,7 @@
   const FRAME_MS = 1000 / 60;
 
   const setRunning = (on) => {
+    boot.pending = false; // any control skips the power-on
     running = on;
     acc = 0;
     last = -1; // reset so next frame doesn't spike
@@ -396,9 +397,66 @@
     }
   };
 
+  // The emulator is a nonessential loop: do no work while it's off-screen.
+  let onScreen = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    }).observe(canvas);
+  }
+
+  // CRT power-on, drawn on the canvas: the beam sweeps out to a bright line,
+  // then opens to the full raster and fades into the running program.
+  // Timed to land as the emulator window finishes arriving.
+  const boot = { pending: false, start: -1, DELAY: 300, LINE: 200, OPEN: 380 };
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const drawBoot = (elapsed) => {
+    const w = canvas.width,
+      h = canvas.height;
+    ctx.fillStyle = COLORS.screen;
+    ctx.fillRect(0, 0, w, h);
+    if (elapsed < 0) return; // screen still off
+    ctx.fillStyle = COLORS.pixel;
+    if (elapsed < boot.LINE) {
+      const lw = w * easeOut(elapsed / boot.LINE);
+      ctx.fillRect((w - lw) / 2, h / 2 - 1, lw, 2);
+      return;
+    }
+    const p = easeOut(Math.min((elapsed - boot.LINE) / boot.OPEN, 1));
+    const rh = Math.max(2, h * p);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, (h - rh) / 2, w, rh);
+    ctx.clip();
+    render();
+    ctx.globalAlpha = 0.55 * (1 - p);
+    ctx.fillStyle = COLORS.pixel;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  };
+
   const frame = (t) => {
     requestAnimationFrame(frame);
-    if (!running) return;
+    if (boot.pending) {
+      if (boot.start < 0) {
+        // Power on when the screen is first seen (it starts below the fold
+        // on phones); a short delay only if that's at page load.
+        if (!onScreen) return drawBoot(-1);
+        boot.start = t;
+        if (t > 1000) boot.DELAY = 60;
+      }
+      const elapsed = t - boot.start - boot.DELAY;
+      drawBoot(elapsed);
+      if (elapsed < boot.LINE + boot.OPEN) return;
+      boot.pending = false; // hand over to the program
+      last = -1;
+      render();
+      return;
+    }
+    if (!running || !onScreen) {
+      last = -1; // no catch-up burst when it comes back into view
+      return;
+    }
 
     // Skip first frame or resume to avoid huge delta spike
     if (last < 0) {
@@ -445,18 +503,41 @@
         "aria-label",
         `CHIP-8 emulator display running ${btn.textContent.trim()}`,
       );
+      boot.pending = false;
       load(ROMS[key] || ROMS.invaders);
       render();
       telemetry();
+      // Brief dim confirms the cartridge swap (opacity only, so it stays
+      // under reduced motion too).
+      canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], {
+        duration: 180,
+        easing: "ease-out",
+      });
     });
   });
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
 
   const initialKey =
     document.querySelector("[data-rom].is-active")?.getAttribute("data-rom") ||
     "invaders";
   load(ROMS[initialKey] || ROMS.invaders);
-  setRunning(true);
-  render();
+
+  if (reduceMotion) {
+    // Start paused on a meaningful frame instead of a blank screen; the
+    // visitor can press Resume to run it.
+    for (let f = 0; f < 60; f++) {
+      for (let k = 0; k < rom.ipf; k++) step();
+      if (m.dt > 0) m.dt--;
+    }
+    setRunning(false);
+  } else {
+    setRunning(true);
+    boot.pending = true;
+  }
+  if (!boot.pending) render();
   telemetry();
   requestAnimationFrame(frame);
 })();
