@@ -176,11 +176,15 @@ a:focus-visible {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 24px;
-  height: 16px;
+  /* 44px hit area around a 24×16 icon; negative margin keeps the icon
+     aligned with the container edge */
+  width: 44px;
+  height: 44px;
+  padding: 14px 10px;
+  margin-right: -10px;
   background: transparent;
   border: 0;
-  padding: 0;
+  border-radius: 8px;
   cursor: pointer;
 }
 .nav-toggle span {
@@ -285,8 +289,10 @@ a:focus-visible {
     border-color 0.18s var(--ease),
     transform 0.18s var(--ease);
 }
-.btn:hover {
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
 }
 
 .btn-primary {
@@ -449,14 +455,15 @@ a:focus-visible {
 }
 
 .kettle-screen-wrap {
-  position: relative;
   background: var(--screen);
   border: 1px solid var(--screen-border);
   border-radius: 8px;
   padding: 10px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 #chip8-canvas {
@@ -468,9 +475,9 @@ a:focus-visible {
 }
 
 .vram-tag {
-  position: absolute;
-  right: 10px;
-  bottom: 6px;
+  /* caption under the display, so it never covers game pixels */
+  align-self: flex-end;
+  line-height: 1;
   font-size: 0.64rem;
   color: var(--emerald-label);
   pointer-events: none;
@@ -647,7 +654,11 @@ a:focus-visible {
 }
 .work-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-2px);
+}
+@media (hover: hover) {
+  .work-card:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .card-top {
@@ -827,8 +838,39 @@ a:focus-visible {
 }
 
 @media (max-width: 680px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  /* Emulator window: tabs drop to their own full-width row */
+  .kettle-titlebar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .window-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .window-tabs {
+    order: 3;
+    width: 100%;
+  }
+  .win-tab {
+    flex: 1;
+    min-height: 36px;
+  }
+  .win-tab br {
+    display: none;
+  }
+  .kettle-toolbar,
+  .kettle-body,
+  .kettle-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
   .kettle-body {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
   .work-grid {
     grid-template-columns: 1fr;
@@ -886,5 +928,35 @@ a:focus-visible {
   }
   .nav-toggle span {
     transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+  }
+}
+
+@media (max-width: 359px) {
+  /* The tagline wraps the header onto two lines at this width */
+  .brand span {
+    display: none;
+  }
+}
+
+/* Touch screens: enlarge small controls and inline links to comfortable
+   tap areas without changing their visual size. */
+@media (pointer: coarse) {
+  .rom-btn,
+  .ctrl-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+  }
+  .win-tab {
+    min-height: 40px;
+  }
+  .brand,
+  .card-link,
+  .hero-email a,
+  .contact-line a,
+  .contact-links a,
+  .kettle-footer a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
   }
 }
