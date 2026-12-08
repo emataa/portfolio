@@ -304,18 +304,28 @@
     }
   };
 
+  // Canvas colors come from the CSS tokens so the palette lives in one place.
+  const rootStyle = getComputedStyle(document.documentElement);
+  const token = (name, fallback) =>
+    rootStyle.getPropertyValue(name).trim() || fallback;
+  const COLORS = {
+    screen: token("--screen", "#050807"),
+    scanline: token("--emerald-faint", "rgba(16, 185, 129, 0.04)"),
+    pixel: token("--emerald", "#10b981"),
+  };
+
   const render = () => {
-    ctx.fillStyle = "#050807";
+    ctx.fillStyle = COLORS.screen;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // Subtle CRT scanline grid
-    ctx.fillStyle = "rgba(16, 185, 129, 0.04)";
+    ctx.fillStyle = COLORS.scanline;
     for (let y = 0; y < H; y++) {
       ctx.fillRect(0, y * SCALE, canvas.width, 1);
     }
 
     // Phosphor emerald active pixels
-    ctx.fillStyle = "#10b981";
+    ctx.fillStyle = COLORS.pixel;
     for (let k = 0; k < m.px.length; k++) {
       if (m.px[k]) {
         ctx.fillRect(
