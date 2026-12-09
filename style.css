@@ -1,38 +1,70 @@
 /* =========================================================
-   Portfolio — cream, mint, periwinkle and coral
+   Portfolio — cream, mint, periwinkle and coral; Fredoka and Nunito
    ========================================================= */
 
-/* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
+/* Self-hosted: Fredoka (headings), Nunito (text), DM Mono (code) */
 @font-face {
-  font-family: "Chivo";
+  font-family: "Fredoka";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("assets/fonts/chivo-latin.woff2") format("woff2");
+  src: url("assets/fonts/fredoka-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Chivo";
+  font-family: "Fredoka";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("assets/fonts/chivo-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/fredoka-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Chivo Mono";
+  font-family: "Nunito";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url("assets/fonts/chivo-mono-latin.woff2") format("woff2");
+  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Chivo Mono";
+  font-family: "Nunito";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 200 1000;
   font-display: swap;
-  src: url("assets/fonts/chivo-mono-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/nunito-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/dm-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/dm-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/dm-mono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/dm-mono-500-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
@@ -100,21 +132,23 @@
 
   --max-width: 1180px;
   --header-h: 68px;
-  /* Type roles (16px root). Chivo for all UI; Chivo Mono only inside the
-     emulator window and for tech-stack lists, where it marks code and data. */
-  --fs-display: clamp(3.25rem, 8vw, 6rem);
-  --fs-page: clamp(2.75rem, 6.5vw, 4.5rem); /* inner page titles */
-  --fs-h2: clamp(1.75rem, 3.5vw, 2.25rem);
-  --fs-h3: 1.25rem; /* 20px  card + entry titles */
-  --fs-lead: 1.0625rem; /* 17px  hero claim, About prose, contact email */
-  --fs-body: 1rem; /* 16px  body copy */
-  --fs-ui: 0.875rem; /* 14px  nav, brand, org names */
-  --fs-meta: 0.8125rem; /* 13px  buttons, dates, tech stacks, footer */
-  --fs-code: 0.8125rem; /* 13px  terminal, registers, disassembly */
-  --fs-label: 0.75rem; /* 12px  floor: labels and emulator controls */
+  /* Type roles (16px root). Fredoka for headings, Nunito for everything
+     you read, DM Mono only for code and data (emulator, stacks, dates).
+     Nunito runs small for its size, so text steps sit a notch larger. */
+  --fs-display: clamp(3rem, 7.5vw, 5.5rem);
+  --fs-page: clamp(2.5rem, 6vw, 4rem); /* inner page titles */
+  --fs-h2: clamp(1.625rem, 3vw, 2.125rem);
+  --fs-h3: 1.3125rem; /* 21px  entry titles */
+  --fs-lead: 1.1875rem; /* 19px  hero claim, About prose, contact email */
+  --fs-body: 1.0625rem; /* 17px  body copy */
+  --fs-ui: 0.9375rem; /* 15px  nav, brand, buttons, links */
+  --fs-meta: 0.875rem; /* 14px  dates, tech stacks, footer */
+  --fs-code: 0.8125rem; /* 13px  terminal */
+  --fs-label: 0.75rem; /* 12px  floor: emulator controls */
 
-  --mono: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: "Chivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Fredoka", "Nunito", system-ui, sans-serif;
+  --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* confident arrivals */
 }
@@ -258,6 +292,8 @@ body::after {
   color: var(--ink);
 }
 .brand strong {
+  font-family: var(--display);
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 .site-nav ul {
@@ -266,6 +302,7 @@ body::after {
 }
 .site-nav a {
   font-size: var(--fs-ui);
+  font-weight: 600;
   color: var(--ink-soft);
 }
 .site-nav a:hover,
@@ -345,9 +382,10 @@ body::after {
 
 
 .hero-name {
+  font-family: var(--display);
   font-size: var(--fs-display);
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 0.95;
   color: var(--ink);
   margin-bottom: 22px;
@@ -361,7 +399,7 @@ body::after {
 }
 .hero-claim strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .hero-actions {
@@ -376,7 +414,7 @@ body::after {
   align-items: center;
   gap: 6px;
   font-size: var(--fs-ui);
-  font-weight: 500;
+  font-weight: 700;
   padding: 10px 18px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -665,9 +703,10 @@ body::after {
 }
 .page-title {
   margin-bottom: 48px;
+  font-family: var(--display);
   font-size: var(--fs-page);
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
@@ -678,9 +717,10 @@ body::after {
 
 .section-title {
   margin-bottom: 40px;
+  font-family: var(--display);
   font-size: var(--fs-h2);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 /* =========================================================
@@ -753,9 +793,10 @@ body::after {
   white-space: nowrap;
 }
 .project-title {
+  font-family: var(--display);
   font-size: var(--fs-h2);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   line-height: 1.1;
 }
 
@@ -788,7 +829,7 @@ body::after {
   flex-wrap: wrap;
   gap: 8px 24px;
   font-size: var(--fs-ui);
-  font-weight: 500;
+  font-weight: 700;
 }
 .project-links a {
   color: var(--ink);
@@ -825,9 +866,9 @@ body::after {
 }
 
 .entry-title {
+  font-family: var(--display);
   font-size: var(--fs-h3);
   font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .entry-org {
