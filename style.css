@@ -924,13 +924,6 @@ body::after {
   flex-wrap: wrap;
   gap: 12px 24px;
 }
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-}
 .footer-links {
   display: flex;
   flex-wrap: wrap;
