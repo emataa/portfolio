@@ -1,5 +1,5 @@
 /* =========================================================
-   Portfolio — midnight indigo with purple, blue and emerald
+   Portfolio — warm plum night, cream, lavender and emerald
    ========================================================= */
 
 /* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
@@ -39,51 +39,56 @@
 :root {
   color-scheme: dark;
 
-  /* Midnight indigo ground, white type, three colours with one job each:
-     purple for interaction (links, focus, current page, awards), emerald
-     for the emulator and anything running, blue for secondary facts
-     (companies, stacks, paths). White is the primary action. */
+  /* Warm plum night, cream type. Lavender for interaction (links, focus,
+     current page), emerald for the emulator and anything running,
+     periwinkle for secondary facts (companies, stacks, paths), amber for
+     awards. Cream is the primary action. */
 
   /* Surfaces, darkest to lightest */
-  --screen: #0a0f0e; /* CHIP-8 display (also read by script.js) */
-  --bg: #13121f;
-  --bg-glass: rgba(19, 18, 31, 0.82);
-  --bg-overlay: rgba(19, 18, 31, 0.97);
-  --sunken: #171627; /* panels inset in the emulator window */
-  --surface: #1c1a2e;
-  --surface-raised: #211f35; /* window titlebar */
-  --surface-2: #25233b;
-  --border: #322f4d;
-  --border-hover: #4a4669;
-  --screen-border: #1f3a33;
+  --screen: #0d0f0c; /* CHIP-8 display (also read by script.js) */
+  --bg: #1a1520;
+  --bg-glass: rgba(26, 21, 32, 0.82);
+  --bg-overlay: rgba(26, 21, 32, 0.97);
+  --sunken: #1e1825; /* panels inset in the emulator window */
+  --surface: #241d2b;
+  --surface-raised: #292131; /* window titlebar */
+  --surface-2: #2d2536;
+  --border: #3b3145;
+  --border-hover: #56495f;
+  --screen-border: #23362c;
 
   /* Text */
-  --ink: #f5f3ff;
-  --ink-soft: #d2cfe8;
-  --muted: #a5a1c4; /* ≥6:1 on every surface */
+  --ink: #f6efe6;
+  --ink-soft: #d9cdcc;
+  --muted: #ad9fa8; /* ≥5.8:1 on every surface */
 
-  /* Primary action: white, the lightest thing on the page */
-  --light: #ffffff;
-  --light-hover: #e9e6fb;
-  --on-light: #13121f;
+  /* Primary action: cream, the lightest thing on the page */
+  --light: #f6efe6;
+  --light-hover: #ebdfd2;
+  --on-light: #1a1520;
 
-  /* Purple: interaction */
-  --accent: #b59cff;
-  --accent-hover: #c9b6ff;
-  --accent-dim: rgba(181, 156, 255, 0.12);
-  --accent-line: rgba(181, 156, 255, 0.42);
-  --accent-select: rgba(181, 156, 255, 0.32);
+  /* Lavender: interaction */
+  --accent: #cfa8f2;
+  --accent-hover: #dcbdf6;
+  --accent-dim: rgba(207, 168, 242, 0.12);
+  --accent-line: rgba(207, 168, 242, 0.42);
+  --accent-select: rgba(207, 168, 242, 0.3);
 
   /* Emerald: the emulator and anything running */
-  --emerald: #34d399;
-  --emerald-hover: #5ee0b0;
-  --emerald-dim: rgba(52, 211, 153, 0.12);
-  --emerald-line: rgba(52, 211, 153, 0.45);
-  --emerald-faint: rgba(52, 211, 153, 0.045);
-  --emerald-label: rgba(94, 224, 176, 0.85);
+  --emerald: #45d19a;
+  --emerald-hover: #6adcb0;
+  --emerald-dim: rgba(69, 209, 154, 0.12);
+  --emerald-line: rgba(69, 209, 154, 0.45);
+  --emerald-faint: rgba(69, 209, 154, 0.045);
+  --emerald-label: rgba(106, 220, 176, 0.85);
 
-  /* Blue: secondary facts */
-  --blue: #8db6ff;
+  /* Periwinkle: secondary facts */
+  --blue: #a3b5f4;
+
+  /* Amber: awards */
+  --amber: #f0b86e;
+  --amber-dim: rgba(240, 184, 110, 0.12);
+  --amber-line: rgba(240, 184, 110, 0.4);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -182,6 +187,17 @@ a {
 a:hover,
 a:focus-visible {
   color: var(--accent);
+}
+
+/* Faint film grain over the whole page: warmth without a texture you notice */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.85 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .container {
@@ -332,6 +348,23 @@ a:focus-visible {
   line-height: 0.95;
   color: var(--ink);
   margin-bottom: 22px;
+  white-space: nowrap; /* the name and its cursor stay one line */
+}
+/* A terminal block cursor after the name, in the emulator's emerald */
+.hero-caret {
+  display: inline-block;
+  width: 0.34em;
+  height: 0.74em;
+  margin-left: 0.1em;
+  vertical-align: -0.02em;
+  border-radius: 2px;
+  background: var(--emerald);
+  animation: caret-blink 1.1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-claim {
@@ -754,9 +787,9 @@ a:focus-visible {
   margin-bottom: 16px;
   padding: 4px 10px;
   font-size: var(--fs-label);
-  color: var(--accent-hover);
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-line);
+  color: var(--amber);
+  background: var(--amber-dim);
+  border: 1px solid var(--amber-line);
   border-radius: 6px;
 }
 
@@ -828,6 +861,7 @@ a:focus-visible {
 }
 
 .entry-year {
+  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-meta);
   color: var(--muted);
@@ -885,6 +919,13 @@ a:focus-visible {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 12px 24px;
+}
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
 }
 .footer-links {
   display: flex;
@@ -1208,6 +1249,9 @@ a:focus-visible {
 
 /* Last so it overrides the menu icon's morph transition above. */
 @media (prefers-reduced-motion: reduce) {
+  .hero-caret {
+    animation: none;
+  }
   .project-shot img,
   .io-ready .project-shot img {
     clip-path: none;
