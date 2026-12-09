@@ -180,17 +180,6 @@
   const romBtns = document.querySelectorAll("[data-rom]");
   if (!canvas || !btnToggle || !btnStep) return;
 
-  const out = {
-    status: document.getElementById("cpu-status"),
-    pc: document.getElementById("reg-pc"),
-    i: document.getElementById("reg-i"),
-    sp: document.getElementById("reg-sp"),
-    dt: document.getElementById("reg-dt"),
-    v0: document.getElementById("reg-v0"),
-    v1: document.getElementById("reg-v1"),
-    op: document.getElementById("reg-op"),
-  };
-
   const ctx = canvas.getContext("2d");
   const W = 64,
     H = 32,
@@ -381,9 +370,9 @@
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#1b1828"),
-    scanline: token("--emerald-faint", "rgba(255, 113, 113, 0.05)"),
-    pixel: token("--emerald", "#ff7171"),
+    screen: token("--screen", "#1c1a2a"),
+    scanline: token("--emerald-faint", "rgba(159, 160, 255, 0.05)"),
+    pixel: token("--emerald", "#9fa0ff"),
   };
 
   const render = () => {
@@ -396,7 +385,7 @@
       ctx.fillRect(0, y * SCALE, canvas.width, 1);
     }
 
-    // Coral phosphor: active pixels
+    // Periwinkle phosphor: active pixels
     ctx.fillStyle = COLORS.pixel;
     for (let k = 0; k < m.px.length; k++) {
       if (m.px[k]) {
@@ -410,48 +399,6 @@
     }
   };
 
-  const hex = (v, len) => v.toString(16).toUpperCase().padStart(len, "0");
-  const disasm = (op) => {
-    const x = (op >> 8) & 15,
-      y = (op >> 4) & 15,
-      n = op & 15,
-      nn = hex(op & 255, 2),
-      nnn = hex(op & 0xfff, 3);
-    switch (op >> 12) {
-      case 0x0:
-        return "CLS";
-      case 0x1:
-        return `JP 0x${nnn}`;
-      case 0x3:
-        return `SE V${x}, 0x${nn}`;
-      case 0x4:
-        return `SNE V${x}, 0x${nn}`;
-      case 0x6:
-        return `LD V${x}, 0x${nn}`;
-      case 0x7:
-        return `ADD V${x}, 0x${nn}`;
-      case 0x8:
-        return n === 4 ? `ADD V${x}, V${y}` : `LD V${x}, V${y}`;
-      case 0xa:
-        return `LD I, 0x${nnn}`;
-      case 0xc:
-        return `RND V${x}, 0x${nn}`;
-      case 0xd:
-        return `DRW V${x}, V${y}, ${n}`;
-      default:
-        return "NOP";
-    }
-  };
-
-  const telemetry = () => {
-    if (out.pc) out.pc.textContent = "0x" + hex(m.pc, 4);
-    if (out.i) out.i.textContent = "0x" + hex(m.i, 4);
-    if (out.dt) out.dt.textContent = "0x" + hex(m.dt, 2);
-    if (out.v0) out.v0.textContent = "0x" + hex(m.v[0], 2);
-    if (out.v1) out.v1.textContent = "0x" + hex(m.v[1], 2);
-    if (out.op) out.op.textContent = `${hex(m.op, 4)} // ${disasm(m.op)}`;
-  };
-
   let running = true;
   let last = -1,
     acc = 0;
@@ -463,10 +410,6 @@
     acc = 0;
     last = -1; // reset so next frame doesn't spike
     btnToggle.textContent = on ? "⏸ Pause" : "▶ Resume";
-    if (out.status) {
-      out.status.textContent = on ? "RUNNING" : "PAUSED";
-      out.status.className = on ? "state-running" : "state-paused";
-    }
   };
 
   // The emulator is a nonessential loop: do no work while it's off-screen.
@@ -552,7 +495,6 @@
     }
     if (ran) {
       render();
-      telemetry();
     }
   };
 
@@ -561,7 +503,6 @@
     setRunning(false);
     step();
     render();
-    telemetry();
   });
 
   // The VRAM tag reports the real clock: instructions per frame × 60Hz
@@ -585,7 +526,6 @@
       load(ROMS[key] || ROMS.invaders);
       setClockTag();
       render();
-      telemetry();
       // Brief dim confirms the cartridge swap (opacity only, so it stays
       // under reduced motion too).
       canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], {
@@ -617,6 +557,5 @@
     boot.pending = true;
   }
   if (!boot.pending) render();
-  telemetry();
   requestAnimationFrame(frame);
 })();

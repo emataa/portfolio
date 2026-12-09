@@ -422,16 +422,25 @@ body::after {
    same values up through script.js. */
 .kettle-window {
   color-scheme: dark;
-  --sunken: #1f1c2e;
-  --surface: #242136;
-  --surface-raised: #29263c;
-  --surface-2: #2e2a43;
-  --border: #3a3552;
-  --border-hover: #554f72;
-  --ink: #fff3e3;
-  --ink-soft: #ddd3cf;
-  --muted: #a9a2bb;
-  --blue: #b7b8ff;
+  /* one accent inside the window: periwinkle on soft ink */
+  --screen: #1c1a2a;
+  --screen-border: #2f2c44;
+  --sunken: #211f31;
+  --surface: #26243a;
+  --surface-raised: #2a2840;
+  --surface-2: #2f2c47;
+  --border: #3a3754;
+  --border-hover: #55517a;
+  --ink: #f4f1ff;
+  --ink-soft: #cfcbe3;
+  --muted: #a39fbd;
+  --blue: #cfcbe3;
+  --emerald: #9fa0ff;
+  --emerald-hover: #b8b9ff;
+  --emerald-dim: rgba(159, 160, 255, 0.14);
+  --emerald-line: rgba(159, 160, 255, 0.5);
+  --emerald-faint: rgba(159, 160, 255, 0.05);
+  --emerald-label: rgba(184, 185, 255, 0.85);
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -551,7 +560,7 @@ body::after {
 
 .kettle-body {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1fr;
   gap: 14px;
   padding: 16px;
 }
@@ -585,66 +594,10 @@ body::after {
   pointer-events: none;
 }
 
-.kettle-cpu {
-  background: var(--sunken);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: var(--fs-code);
-}
 
-.cpu-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: var(--fs-label);
-}
 
-.state-running {
-  color: var(--emerald);
-}
-.state-paused {
-  color: var(--blue);
-}
 
-.cpu-regs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 12px;
-  padding: 10px 0;
-}
-.cpu-regs span {
-  color: var(--muted);
-}
-.cpu-regs strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-.cpu-regs strong.hi {
-  color: var(--emerald);
-}
 
-.cpu-disasm {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.cpu-disasm span {
-  font-size: var(--fs-label);
-  color: var(--muted);
-}
-.cpu-disasm strong {
-  color: var(--ink);
-  font-size: var(--fs-code);
-}
 
 .zsh-terminal {
   padding: 18px 20px 20px;
