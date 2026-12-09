@@ -66,24 +66,6 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // 3b. Project screenshots paint in the first time each enters the view
-  const shots = document.querySelectorAll(".project-shot");
-  if ("IntersectionObserver" in window && shots.length) {
-    const shotObserver = new IntersectionObserver(
-      (entries, observer) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
-    );
-    shots.forEach((el) => shotObserver.observe(el));
-    document.documentElement.classList.add("io-ready");
-  }
-
   // 4. Window Tabs (CHIP-8 VM vs zsh // inspect)
   const tabBtns = [...document.querySelectorAll("[data-tab-target]")];
   const paneVm = document.getElementById("pane-vm");
@@ -370,9 +352,9 @@
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#1c1a2a"),
-    scanline: token("--emerald-faint", "rgba(159, 160, 255, 0.05)"),
-    pixel: token("--emerald", "#9fa0ff"),
+    screen: token("--screen", "#141922"),
+    scanline: token("--emerald-faint", "rgba(183, 216, 148, 0.05)"),
+    pixel: token("--emerald", "#b7d894"),
   };
 
   const render = () => {

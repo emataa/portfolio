@@ -1,129 +1,112 @@
 /* =========================================================
-   Portfolio — cream, mint, periwinkle and coral; Fredoka and Nunito
+   Portfolio — navy, slate, sage and pale lime; Quicksand and Nunito Sans
    ========================================================= */
 
-/* Self-hosted: Fredoka (headings), Nunito (text), DM Mono (code) */
+/* Self-hosted: Quicksand (headings), Nunito Sans (text), JetBrains Mono (code) */
 @font-face {
-  font-family: "Fredoka";
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 400 500;
   font-display: swap;
-  src: url("assets/fonts/fredoka-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Fredoka";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: url("assets/fonts/fredoka-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Nunito";
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 200 1000;
   font-display: swap;
-  src: url("assets/fonts/nunito-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("assets/fonts/nunito-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Nunito";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 200 1000;
   font-display: swap;
-  src: url("assets/fonts/nunito-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("assets/fonts/dm-mono-400-latin.woff2") format("woff2");
+  src: url("assets/fonts/nunito-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "DM Mono";
+  font-family: "Quicksand";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("assets/fonts/dm-mono-400-latin-ext.woff2") format("woff2");
+  src: url("assets/fonts/quicksand-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "DM Mono";
+  font-family: "Quicksand";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("assets/fonts/dm-mono-500-latin.woff2") format("woff2");
+  src: url("assets/fonts/quicksand-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/dm-mono-500-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Palette: periwinkle #9FA0FF, mint #D5E8E6, cream #FFF3E3, coral #FF7171.
-     Cream is the page, mint the cards, periwinkle the primary action and
-     interaction, coral the warm highlight (current page, awards). Text uses
-     a deep ink drawn from the periwinkle, and deeper shades of each colour
-     wherever a colour has to carry text. */
+  /* Palette: navy #202734, slate #36415A, sage #B7D894, pale lime #E0F8C7.
+     Navy is the page, a step toward slate the cards, slate the lines;
+     sage is the one accent (primary action, links, current page) and pale
+     lime its lighter highlight. Text is a near-white tinted toward the lime. */
 
   /* Surfaces */
-  --screen: #1b1828;
-  --bg: #fff3e3;
-  --bg-glass: rgba(255, 243, 227, 0.86);
-  --bg-overlay: rgba(255, 243, 227, 0.97);
-  --sunken: #f6e7d2; /* image frames */
-  --surface: #d5e8e6; /* mint cards */
-  --surface-raised: #e3efed;
-  --surface-2: #e3efed;
-  --border: #e5d5bf;
-  --border-hover: #c7b293;
-  --card-border: #bcd7d3;
-  --screen-border: #2e2a40;
+  --screen: #141922;
+  --bg: #202734;
+  --bg-glass: rgba(32, 39, 52, 0.86);
+  --bg-overlay: rgba(32, 39, 52, 0.97);
+  --sunken: #1a202b; /* image frames */
+  --surface: #2b3445; /* cards */
+  --surface-raised: #303a4d;
+  --surface-2: #303a4d;
+  --border: #36415a;
+  --border-hover: #56648a;
+  --card-border: #3a4660;
+  --screen-border: #36415a;
 
   /* Text */
-  --ink: #2a2740;
-  --ink-soft: #46425c;
-  --muted: #5d5872; /* ≥5:1 on cream and on mint */
+  --ink: #eef6e4;
+  --ink-soft: #cbd5c8;
+  --muted: #a9b3c0; /* >=5.8:1 on navy and on cards */
 
-  /* Primary action: periwinkle with ink text */
-  --light: #9fa0ff;
-  --light-hover: #8c8df7;
-  --on-light: #2a2740;
+  /* Primary action: sage with navy text */
+  --light: #b7d894;
+  --light-hover: #c8e4aa;
+  --on-light: #202734;
 
-  /* Periwinkle: interaction (deepened so it can carry text) */
-  --accent: #4d4fd1;
-  --accent-hover: #3d3fbd;
-  --accent-dim: rgba(159, 160, 255, 0.22);
-  --accent-line: rgba(77, 79, 209, 0.45);
-  --accent-select: rgba(159, 160, 255, 0.45);
+  /* Sage: interaction */
+  --accent: #b7d894;
+  --accent-hover: #e0f8c7;
+  --accent-dim: rgba(183, 216, 148, 0.16);
+  --accent-line: rgba(183, 216, 148, 0.5);
+  --accent-select: rgba(183, 216, 148, 0.35);
 
-  /* Coral: the warm highlight */
-  --coral: #ff7171;
-  --amber: #a83030; /* award text, deep coral */
-  --amber-dim: rgba(255, 113, 113, 0.16);
-  --amber-line: rgba(255, 113, 113, 0.55);
+  /* Highlight: sage underline, pale lime for awards */
+  --coral: #b7d894;
+  --amber: #e0f8c7;
+  --amber-dim: rgba(224, 248, 199, 0.1);
+  --amber-line: rgba(224, 248, 199, 0.4);
 
-  /* Deep mint: secondary facts (companies, stacks) */
-  --blue: #2f5e59;
+  /* Secondary facts (companies, stacks) */
+  --blue: #b7d894;
 
-  /* The emulator window keeps its own dark set (see .kettle-window) */
-  --emerald: #ff7171;
-  --emerald-hover: #ff9494;
-  --emerald-dim: rgba(255, 113, 113, 0.14);
-  --emerald-line: rgba(255, 113, 113, 0.5);
-  --emerald-faint: rgba(255, 113, 113, 0.05);
-  --emerald-label: rgba(255, 148, 148, 0.9);
+  /* The emulator window keeps its own set (see .kettle-window) */
+  --emerald: #b7d894;
+  --emerald-hover: #e0f8c7;
+  --emerald-dim: rgba(183, 216, 148, 0.14);
+  --emerald-line: rgba(183, 216, 148, 0.5);
+  --emerald-faint: rgba(183, 216, 148, 0.05);
+  --emerald-label: rgba(224, 248, 199, 0.85);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -132,9 +115,9 @@
 
   --max-width: 1180px;
   --header-h: 68px;
-  /* Type roles (16px root). Fredoka for headings, Nunito for everything
-     you read, DM Mono only for code and data (emulator, stacks, dates).
-     Nunito runs small for its size, so text steps sit a notch larger. */
+  /* Type roles (16px root). Quicksand for headings, Nunito Sans for everything
+     you read, JetBrains Mono only for code and data (emulator, stacks, dates).
+     Nunito Sans runs small for its size, so text steps sit a notch larger. */
   --fs-display: clamp(3rem, 7.5vw, 5.5rem);
   --fs-page: clamp(2.5rem, 6vw, 4rem); /* inner page titles */
   --fs-h2: clamp(1.625rem, 3vw, 2.125rem);
@@ -146,9 +129,9 @@
   --fs-code: 0.8125rem; /* 13px  terminal */
   --fs-label: 0.75rem; /* 12px  floor: emulator controls */
 
-  --display: "Fredoka", "Nunito", system-ui, sans-serif;
-  --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Quicksand", "Nunito Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* confident arrivals */
 }
@@ -460,25 +443,25 @@ body::after {
    same values up through script.js. */
 .kettle-window {
   color-scheme: dark;
-  /* one accent inside the window: periwinkle on soft ink */
-  --screen: #1c1a2a;
-  --screen-border: #2f2c44;
-  --sunken: #211f31;
-  --surface: #26243a;
-  --surface-raised: #2a2840;
-  --surface-2: #2f2c47;
-  --border: #3a3754;
-  --border-hover: #55517a;
-  --ink: #f4f1ff;
-  --ink-soft: #cfcbe3;
-  --muted: #a39fbd;
-  --blue: #cfcbe3;
-  --emerald: #9fa0ff;
-  --emerald-hover: #b8b9ff;
-  --emerald-dim: rgba(159, 160, 255, 0.14);
-  --emerald-line: rgba(159, 160, 255, 0.5);
-  --emerald-faint: rgba(159, 160, 255, 0.05);
-  --emerald-label: rgba(184, 185, 255, 0.85);
+  /* one accent inside the window: sage on deep navy */
+  --screen: #141922;
+  --screen-border: #36415a;
+  --sunken: #1a202b;
+  --surface: #262e3d;
+  --surface-raised: #2b3445;
+  --surface-2: #303a4d;
+  --border: #36415a;
+  --border-hover: #56648a;
+  --ink: #eef6e4;
+  --ink-soft: #cbd5c8;
+  --muted: #a9b3c0;
+  --blue: #cbd5c8;
+  --emerald: #b7d894;
+  --emerald-hover: #e0f8c7;
+  --emerald-dim: rgba(183, 216, 148, 0.14);
+  --emerald-line: rgba(183, 216, 148, 0.5);
+  --emerald-faint: rgba(183, 216, 148, 0.05);
+  --emerald-label: rgba(224, 248, 199, 0.85);
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -486,8 +469,8 @@ body::after {
   overflow: hidden;
   font-family: var(--mono);
   box-shadow:
-    0 2px 6px rgba(42, 39, 64, 0.12),
-    0 24px 56px rgba(42, 39, 64, 0.28);
+    0 2px 6px rgba(0, 0, 0, 0.2),
+    0 24px 56px rgba(0, 0, 0, 0.4);
 }
 
 .kettle-titlebar {
@@ -817,6 +800,13 @@ body::after {
   line-height: 1.65;
 }
 
+.entry-tech {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--blue);
+}
+
 .project-tech {
   margin-bottom: 20px;
   font-family: var(--mono);
@@ -1008,26 +998,6 @@ body::after {
   }
 }
 
-/* Project screenshots paint in top to bottom, like a screen drawing its
-   frame, the first time each scrolls into view. Hidden only once the
-   observer is wired (.io-ready), so without JS they simply show. */
-.io-ready .project-shot img {
-  clip-path: inset(0 0 100% 0);
-  transform: scale(1.04);
-  transition:
-    clip-path 0.7s cubic-bezier(0.77, 0, 0.175, 1),
-    transform 0.9s var(--ease-out);
-}
-.io-ready .project-shot.is-in img {
-  clip-path: inset(0 0 0 0);
-  transform: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .io-ready .project:hover .project-shot.is-in img {
-    transform: scale(1.025);
-    transition: transform 0.3s var(--ease-out);
-  }
-}
 
 /* Standalone text links draw an orange rule on hover */
 .project-links a,
@@ -1257,9 +1227,7 @@ body::after {
 
 /* Last so it overrides the menu icon's morph transition above. */
 @media (prefers-reduced-motion: reduce) {
-  .project-shot img,
-  .io-ready .project-shot img {
-    clip-path: none;
+  .project-shot img {
     transform: none;
     transition: none;
   }
