@@ -117,8 +117,13 @@
   box-sizing: border-box;
 }
 
+/* No visible scrollbar: the page still scrolls by wheel, trackpad, touch
+   and keyboard. */
 html {
-  scrollbar-color: var(--border-hover) var(--bg);
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -133,7 +138,6 @@ html {
 
 body {
   margin: 0;
-  overflow-y: scroll;
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
@@ -249,10 +253,31 @@ a:focus-visible {
 .site-nav a[aria-current="page"] {
   color: var(--ink);
 }
-/* The current page carries the signal colour as a short rule under it */
-.site-nav a[aria-current="page"] {
-  text-decoration: underline 2px var(--accent);
-  text-underline-offset: 8px;
+/* A purple rule under the current page; on hover it slides in from the left
+   under the others */
+.site-nav a {
+  position: relative;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out);
+}
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .nav-toggle {
@@ -906,6 +931,52 @@ a:focus-visible {
 .hero-intro > :nth-child(4) { --d: 140ms; }
 .hero > .kettle-window { --d: 80ms; }
 
+/* Inner pages: the title, then the content, rise in once on load */
+.page-section > [data-reveal-child]:nth-child(2) { --d: 90ms; }
+
+/* Page-to-page: the old page fades out quickly, the header holds still,
+   and the new page's own entrance does the arriving. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-old(root) {
+  animation: vt-fade-out 0.16s var(--ease-out) both;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Project screenshots paint in top to bottom, like a screen drawing its
+   frame, the first time each scrolls into view. Hidden only once the
+   observer is wired (.io-ready), so without JS they simply show. */
+.io-ready .project-shot img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.04);
+  transition:
+    clip-path 0.7s cubic-bezier(0.77, 0, 0.175, 1),
+    transform 0.9s var(--ease-out);
+}
+.io-ready .project-shot.is-in img {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .io-ready .project:hover .project-shot.is-in img {
+    transform: scale(1.025);
+    transition: transform 0.3s var(--ease-out);
+  }
+}
+
 /* Standalone text links draw an orange rule on hover */
 .project-links a,
 .contact-links a,
@@ -1137,7 +1208,13 @@ a:focus-visible {
 
 /* Last so it overrides the menu icon's morph transition above. */
 @media (prefers-reduced-motion: reduce) {
-  .project-shot img {
+  .project-shot img,
+  .io-ready .project-shot img {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+  .site-nav a::after {
     transition: none;
   }
   .nav-toggle span {
