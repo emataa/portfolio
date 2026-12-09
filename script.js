@@ -327,9 +327,9 @@
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#0a0f0e"),
-    scanline: token("--emerald-faint", "rgba(52, 211, 153, 0.045)"),
-    pixel: token("--emerald", "#34d399"),
+    screen: token("--screen", "#0d0f0c"),
+    scanline: token("--emerald-faint", "rgba(69, 209, 154, 0.045)"),
+    pixel: token("--emerald", "#45d19a"),
   };
 
   const render = () => {
