@@ -39,7 +39,7 @@
       document.documentElement.classList.add("js");
     </script>
     <link rel="preload" href="assets/fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=32" />
+    <link rel="stylesheet" href="style.css?v=33" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -119,7 +119,7 @@
               <span class="dot dot--amber"></span>
               <span class="dot dot--green"></span>
             </div>
-            <span class="window-title">kettle — CHIP-8 · 64×32 monochrome</span>
+            <span class="window-title">kettle — CHIP-8</span>
             <div class="window-tabs" role="tablist" aria-label="Preview view">
               <button
                 type="button"
@@ -205,37 +205,10 @@
                 </canvas>
                 <span class="vram-tag" id="vram-tag">64×32 VRAM · 600Hz</span>
               </div>
-
-              <div class="kettle-cpu">
-                <div class="cpu-head">
-                  <span>CPU STATE</span>
-                  <strong id="cpu-status" class="state-running">RUNNING</strong>
-                </div>
-                <div class="cpu-regs">
-                  <div>
-                    <span>PC:</span> <strong id="reg-pc">0x0200</strong>
-                  </div>
-                  <div><span>I:</span> <strong id="reg-i">0x0300</strong></div>
-                  <div><span>SP:</span> <strong id="reg-sp">0x02</strong></div>
-                  <div><span>DT:</span> <strong id="reg-dt">0x1B</strong></div>
-                  <div>
-                    <span>V0:</span>
-                    <strong id="reg-v0" class="hi">0x04</strong>
-                  </div>
-                  <div>
-                    <span>V1:</span>
-                    <strong id="reg-v1" class="hi">0x04</strong>
-                  </div>
-                </div>
-                <div class="cpu-disasm">
-                  <span>OP DISASM:</span>
-                  <strong id="reg-op">D018 // DRW V0, V1, 8</strong>
-                </div>
-              </div>
             </div>
           </div>
 
-          <!-- Tab 2: zsh // inspect View -->
+          <!-- Tab 2: zsh -->
           <div
             class="kettle-pane"
             id="pane-zsh"
@@ -260,10 +233,7 @@ focus     = ["OS &amp; Networking", "Security", "Testing", "Systems"]</pre>
           </div>
 
           <div class="kettle-footer">
-            <span
-              >Web preview of <strong>kettle</strong> (CHIP-8 Emulator in
-              Rust)</span
-            >
+            <span><strong>kettle</strong> · a CHIP-8 emulator in Rust</span>
             <a
               href="https://github.com/emataa/kettle"
               target="_blank"
@@ -288,6 +258,6 @@ focus     = ["OS &amp; Networking", "Security", "Testing", "Systems"]</pre>
       </div>
     </footer>
 
-    <script src="script.js?v=17"></script>
+    <script src="script.js?v=18"></script>
   </body>
 </html>
