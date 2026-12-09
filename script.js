@@ -376,13 +376,14 @@
   };
 
   // Canvas colors come from the CSS tokens so the palette lives in one place.
-  const rootStyle = getComputedStyle(document.documentElement);
+  // Read them off the canvas: the emulator window scopes its own dark set.
+  const rootStyle = getComputedStyle(canvas);
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#0d0f0c"),
-    scanline: token("--emerald-faint", "rgba(69, 209, 154, 0.045)"),
-    pixel: token("--emerald", "#45d19a"),
+    screen: token("--screen", "#1b1828"),
+    scanline: token("--emerald-faint", "rgba(255, 113, 113, 0.05)"),
+    pixel: token("--emerald", "#ff7171"),
   };
 
   const render = () => {
@@ -395,7 +396,7 @@
       ctx.fillRect(0, y * SCALE, canvas.width, 1);
     }
 
-    // Emerald phosphor: active pixels
+    // Coral phosphor: active pixels
     ctx.fillStyle = COLORS.pixel;
     for (let k = 0; k < m.px.length; k++) {
       if (m.px[k]) {
