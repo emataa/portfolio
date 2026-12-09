@@ -59,11 +59,29 @@
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // 3b. Project screenshots paint in the first time each enters the view
+  const shots = document.querySelectorAll(".project-shot");
+  if ("IntersectionObserver" in window && shots.length) {
+    const shotObserver = new IntersectionObserver(
+      (entries, observer) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
+    );
+    shots.forEach((el) => shotObserver.observe(el));
+    document.documentElement.classList.add("io-ready");
   }
 
   // 4. Window Tabs (CHIP-8 VM vs zsh // inspect)

@@ -39,7 +39,7 @@
       document.documentElement.classList.add("js");
     </script>
     <link rel="preload" href="assets/fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=24" />
+    <link rel="stylesheet" href="style.css?v=25" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -71,9 +71,9 @@
     </header>
 
     <main id="top" class="container page">
-      <section class="page-section">
-        <h1 class="page-title">Projects</h1>
-        <ol class="project-list">
+      <section class="page-section reveal" data-reveal>
+        <h1 class="page-title" data-reveal-child>Projects</h1>
+        <ol class="project-list" data-reveal-child>
           <li class="project" id="kettle">
             <a class="project-shot project-shot--kettle" href="https://github.com/emataa/kettle" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/projects/kettle.jpg" alt="kettle running Space Invaders in a desktop window" width="1400" height="753" decoding="async" />
@@ -175,6 +175,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14"></script>
   </body>
 </html>
