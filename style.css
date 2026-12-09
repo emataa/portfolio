@@ -1,5 +1,5 @@
 /* =========================================================
-   Portfolio — warm plum night, cream, lavender and emerald
+   Portfolio — cream, mint, periwinkle and coral
    ========================================================= */
 
 /* Self-hosted Chivo + Chivo Mono (variable: one file per subset, every weight) */
@@ -37,58 +37,61 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Warm plum night, cream type. Lavender for interaction (links, focus,
-     current page), emerald for the emulator and anything running,
-     periwinkle for secondary facts (companies, stacks, paths), amber for
-     awards. Cream is the primary action. */
+  /* Palette: periwinkle #9FA0FF, mint #D5E8E6, cream #FFF3E3, coral #FF7171.
+     Cream is the page, mint the cards, periwinkle the primary action and
+     interaction, coral the warm highlight (current page, awards). Text uses
+     a deep ink drawn from the periwinkle, and deeper shades of each colour
+     wherever a colour has to carry text. */
 
-  /* Surfaces, darkest to lightest */
-  --screen: #0d0f0c; /* CHIP-8 display (also read by script.js) */
-  --bg: #1a1520;
-  --bg-glass: rgba(26, 21, 32, 0.82);
-  --bg-overlay: rgba(26, 21, 32, 0.97);
-  --sunken: #1e1825; /* panels inset in the emulator window */
-  --surface: #241d2b;
-  --surface-raised: #292131; /* window titlebar */
-  --surface-2: #2d2536;
-  --border: #3b3145;
-  --border-hover: #56495f;
-  --screen-border: #23362c;
+  /* Surfaces */
+  --screen: #1b1828;
+  --bg: #fff3e3;
+  --bg-glass: rgba(255, 243, 227, 0.86);
+  --bg-overlay: rgba(255, 243, 227, 0.97);
+  --sunken: #f6e7d2; /* image frames */
+  --surface: #d5e8e6; /* mint cards */
+  --surface-raised: #e3efed;
+  --surface-2: #e3efed;
+  --border: #e5d5bf;
+  --border-hover: #c7b293;
+  --card-border: #bcd7d3;
+  --screen-border: #2e2a40;
 
   /* Text */
-  --ink: #f6efe6;
-  --ink-soft: #d9cdcc;
-  --muted: #ad9fa8; /* ≥5.8:1 on every surface */
+  --ink: #2a2740;
+  --ink-soft: #46425c;
+  --muted: #5d5872; /* ≥5:1 on cream and on mint */
 
-  /* Primary action: cream, the lightest thing on the page */
-  --light: #f6efe6;
-  --light-hover: #ebdfd2;
-  --on-light: #1a1520;
+  /* Primary action: periwinkle with ink text */
+  --light: #9fa0ff;
+  --light-hover: #8c8df7;
+  --on-light: #2a2740;
 
-  /* Lavender: interaction */
-  --accent: #cfa8f2;
-  --accent-hover: #dcbdf6;
-  --accent-dim: rgba(207, 168, 242, 0.12);
-  --accent-line: rgba(207, 168, 242, 0.42);
-  --accent-select: rgba(207, 168, 242, 0.3);
+  /* Periwinkle: interaction (deepened so it can carry text) */
+  --accent: #4d4fd1;
+  --accent-hover: #3d3fbd;
+  --accent-dim: rgba(159, 160, 255, 0.22);
+  --accent-line: rgba(77, 79, 209, 0.45);
+  --accent-select: rgba(159, 160, 255, 0.45);
 
-  /* Emerald: the emulator and anything running */
-  --emerald: #45d19a;
-  --emerald-hover: #6adcb0;
-  --emerald-dim: rgba(69, 209, 154, 0.12);
-  --emerald-line: rgba(69, 209, 154, 0.45);
-  --emerald-faint: rgba(69, 209, 154, 0.045);
-  --emerald-label: rgba(106, 220, 176, 0.85);
+  /* Coral: the warm highlight */
+  --coral: #ff7171;
+  --amber: #b83a3a; /* award text, deep coral */
+  --amber-dim: rgba(255, 113, 113, 0.16);
+  --amber-line: rgba(255, 113, 113, 0.55);
 
-  /* Periwinkle: secondary facts */
-  --blue: #a3b5f4;
+  /* Deep mint: secondary facts (companies, stacks) */
+  --blue: #2f5e59;
 
-  /* Amber: awards */
-  --amber: #f0b86e;
-  --amber-dim: rgba(240, 184, 110, 0.12);
-  --amber-line: rgba(240, 184, 110, 0.4);
+  /* The emulator window keeps its own dark set (see .kettle-window) */
+  --emerald: #ff7171;
+  --emerald-hover: #ff9494;
+  --emerald-dim: rgba(255, 113, 113, 0.14);
+  --emerald-line: rgba(255, 113, 113, 0.5);
+  --emerald-faint: rgba(255, 113, 113, 0.05);
+  --emerald-label: rgba(255, 148, 148, 0.9);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -196,8 +199,8 @@ body::after {
   inset: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.85 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.15 0 0 0 0 0.25 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .container {
@@ -282,7 +285,7 @@ body::after {
   bottom: -8px;
   height: 2px;
   border-radius: 1px;
-  background: var(--accent);
+  background: var(--coral);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s var(--ease-out);
@@ -393,7 +396,7 @@ body::after {
 .btn-ghost {
   background: var(--surface);
   color: var(--ink);
-  border-color: var(--border);
+  border-color: var(--card-border);
 }
 .btn-ghost:hover {
   border-color: var(--border-hover);
@@ -414,13 +417,30 @@ body::after {
    Right Column: Kettle macOS Terminal / VM Window
    ========================================================= */
 
+/* The emulator is a dark terminal on the cream page: it scopes its own
+   colour set, so everything inside reads dark, and the canvas picks the
+   same values up through script.js. */
 .kettle-window {
+  color-scheme: dark;
+  --sunken: #1f1c2e;
+  --surface: #242136;
+  --surface-raised: #29263c;
+  --surface-2: #2e2a43;
+  --border: #3a3552;
+  --border-hover: #554f72;
+  --ink: #fff3e3;
+  --ink-soft: #ddd3cf;
+  --muted: #a9a2bb;
+  --blue: #b7b8ff;
+  color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
   font-family: var(--mono);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 2px 6px rgba(42, 39, 64, 0.12),
+    0 24px 56px rgba(42, 39, 64, 0.28);
 }
 
 .kettle-titlebar {
@@ -837,7 +857,7 @@ body::after {
 .exp-card,
 .contact-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: 12px;
   padding: 28px;
 }
