@@ -39,7 +39,7 @@
       document.documentElement.classList.add("js");
     </script>
     <link rel="preload" href="assets/fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=27" />
+    <link rel="stylesheet" href="style.css?v=29" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -79,7 +79,10 @@
               <img src="assets/projects/kettle.jpg" alt="kettle running Space Invaders in a desktop window" width="1400" height="753" decoding="async" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">kettle</h2>
+              <div class="project-head">
+                <h2 class="project-title">kettle</h2>
+                <time class="project-date" datetime="2026-10">Oct – Nov 2026</time>
+              </div>
               <p class="project-desc">A cycle-accurate CHIP-8 interpreter and emulator written from scratch in Rust. A core library handles the CPU, memory, 60Hz timers, and display buffer, and a separate SDL2 frontend handles the 15x-scaled window, keyboard input, and square-wave audio.</p>
               <p class="project-tech">Rust · SDL2 · Systems</p>
               <p class="project-links">
@@ -94,7 +97,10 @@
               <img src="assets/projects/cubic.jpg" alt="Cubic title screen: a pixel-art cube floating in the sky with a Play button" width="1400" height="914" decoding="async" loading="lazy" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">Cubic</h2>
+              <div class="project-head">
+                <h2 class="project-title">Cubic</h2>
+                <time class="project-date" datetime="2026">2026</time>
+              </div>
             <p class="project-award">Winner — Best Design @ StormHacks 2026</p>
               <p class="project-desc">Two-player co-op puzzle game where one player walks on the outside of a cube and the other is trapped inside. Solve puzzles across all 6 faces together using proximity voice chat and an AI partner for solo play.</p>
               <p class="project-tech">TypeScript · Node.js · Phaser · WebRTC · Gemini</p>
@@ -109,7 +115,10 @@
               <img src="assets/projects/cellar.jpg" alt="Cellar command-line help output listing init, list, get, add, delete, gen and change-password" width="1400" height="753" decoding="async" loading="lazy" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">Cellar</h2>
+              <div class="project-head">
+                <h2 class="project-title">Cellar</h2>
+                <time class="project-date" datetime="2026-09">Sep 2026</time>
+              </div>
               <p class="project-desc">A CLI password manager that generates and stores a unique password per entry in a single encrypted file on disk. Everything is protected with Argon2id key derivation and AES-256-GCM authenticated encryption.</p>
               <p class="project-tech">Python · Argon2id · AES-256-GCM · CLI</p>
               <p class="project-links">
@@ -123,7 +132,10 @@
               <img src="assets/projects/connect-four.jpg" alt="Connect Four client mid-game, waiting on the opponent’s turn" width="1030" height="1260" decoding="async" loading="lazy" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">Connect Four</h2>
+              <div class="project-head">
+                <h2 class="project-title">Connect Four</h2>
+                <time class="project-date" datetime="2026-04">Apr 2026</time>
+              </div>
               <p class="project-desc">A two-player Connect Four game communicating over a raw TCP socket. A multithreaded server manages game state, move validation, and win detection while broadcasting JSON updates to tkinter GUI clients.</p>
               <p class="project-tech">Python · Raw TCP Sockets · Multithreading · tkinter</p>
               <p class="project-links">
@@ -137,7 +149,10 @@
               <img src="assets/projects/turtle-trips.jpg" alt="Turtle Trips showing two generated Vancouver itineraries side by side" width="1400" height="754" decoding="async" loading="lazy" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">Turtle Trips</h2>
+              <div class="project-head">
+                <h2 class="project-title">Turtle Trips</h2>
+                <time class="project-date" datetime="2025-10">Oct 2025</time>
+              </div>
               <p class="project-desc">An AI-powered travel planner built at StormHacks 2025. Users enter a destination and the app generates a custom itinerary using Google Gemini, with Google Maps handling places, directions, and geocoding.</p>
               <p class="project-tech">Python · Flask · Gemini API · Google Maps</p>
               <p class="project-links">
@@ -151,7 +166,10 @@
               <img src="assets/projects/marketmimic.jpg" alt="MarketMimic stock page for AAPL with price details and a historical price chart" width="1400" height="783" decoding="async" loading="lazy" />
             </a>
             <div class="project-body">
-              <h2 class="project-title">MarketMimic</h2>
+              <div class="project-head">
+                <h2 class="project-title">MarketMimic</h2>
+                <time class="project-date" datetime="2024-06">Jun – Jul 2024</time>
+              </div>
               <p class="project-desc">A web-based stock trading simulator for first-time investors. Track up to 50 tickers on a custom watchlist, view interactive historical price charts, and place simulated trades with virtual currency.</p>
               <p class="project-tech">Java · Spring · Maven · Docker · JS</p>
               <p class="project-links">
@@ -178,6 +196,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=15"></script>
+    <script src="script.js?v=16"></script>
   </body>
 </html>

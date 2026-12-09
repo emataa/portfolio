@@ -39,7 +39,7 @@
       document.documentElement.classList.add("js");
     </script>
     <link rel="preload" href="assets/fonts/chivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=27" />
+    <link rel="stylesheet" href="style.css?v=29" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -75,7 +75,7 @@
       <section class="hero reveal" data-reveal>
         <!-- Left Column -->
         <div class="hero-intro">
-          <h1 class="hero-name" data-reveal-child>Ken Emata<span class="hero-caret" aria-hidden="true"></span></h1>
+          <h1 class="hero-name" data-reveal-child>Ken Emata</h1>
 
           <p class="hero-claim" data-reveal-child>
             Fourth-year Computer Science student at
@@ -119,9 +119,7 @@
               <span class="dot dot--amber"></span>
               <span class="dot dot--green"></span>
             </div>
-            <span class="window-title">
-              kettle-vm — rustc 1.82.0 (64×32 monochrome)
-            </span>
+            <span class="window-title">kettle — CHIP-8 · 64×32 monochrome</span>
             <div class="window-tabs" role="tablist" aria-label="Preview view">
               <button
                 type="button"
@@ -132,7 +130,7 @@
                 aria-controls="pane-vm"
                 data-tab-target="vm"
               >
-                CHIP-8 <br />VM
+                CHIP-8 VM
               </button>
               <button
                 type="button"
@@ -144,7 +142,7 @@
                 tabindex="-1"
                 data-tab-target="zsh"
               >
-                zsh // <br />inspect
+                zsh
               </button>
             </div>
           </div>
@@ -205,7 +203,7 @@
                 >
                   A CHIP-8 emulator display running a demo program.
                 </canvas>
-                <span class="vram-tag">64×32 VRAM · 600Hz</span>
+                <span class="vram-tag" id="vram-tag">64×32 VRAM · 600Hz</span>
               </div>
 
               <div class="kettle-cpu">
@@ -245,28 +243,19 @@
             aria-labelledby="tab-zsh"
             hidden
           >
-            <div class="zsh-terminal">
-              <p>
-                <span class="prompt">ken@sfu-cs</span>:<span class="path"
-                  >~/portfolio</span
-                >$ cargo test --workspace --release
-              </p>
-              <p class="dim">
-                Compiling kettle-core v0.1.0 (/home/ken/kettle/core)
-              </p>
-              <p class="dim">Finished release [optimized] target(s) in 0.42s</p>
-              <p class="ok">test cpu::opcodes_35_suite ... ok</p>
-              <p class="ok">test timers::hz_60_tick ... ok</p>
-              <p>
-                <span class="prompt">ken@sfu-cs</span>:<span class="path"
-                  >~/portfolio</span
-                >$ cat toolchain.toml
-              </p>
-              <pre>
-[systems]
-languages = ["Rust", "C", "C++", "Python", "TypeScript", "Java"]
-focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
-              >
+            <div class="zsh-terminal" id="zsh-terminal">
+              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">cat Cargo.toml</span></p>
+              <pre class="out">[workspace]
+members = ["kettle_core", "frontend"]
+resolver = "2"</pre>
+              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">grep -n "^const" kettle_core/src/lib.rs | head -3</span></p>
+              <pre class="out">3:const NUM_REGS: usize = 16;
+4:const RAM_SIZE: usize = 4096;
+5:const STACK_SIZE: usize = 16;</pre>
+              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">cat ~/toolchain.toml</span></p>
+              <pre class="out">languages = ["Rust", "C", "C++", "Python", "TypeScript", "Java"]
+focus     = ["OS &amp; Networking", "Security", "Testing", "Systems"]</pre>
+              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ </p>
             </div>
           </div>
 
@@ -302,6 +291,6 @@ focus     = ["OS & Networking", "Security", "Testing", "Systems"]</pre
       </div>
     </footer>
 
-    <script src="script.js?v=15"></script>
+    <script src="script.js?v=16"></script>
   </body>
 </html>
