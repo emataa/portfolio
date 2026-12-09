@@ -8,7 +8,7 @@
     <title>Projects // Ken Emata</title>
     <meta
       name="description"
-      content="Projects by Ken Emata: a CHIP-8 emulator in Rust, an award-winning co-op puzzle game, an encrypted password manager, and more."
+      content="Projects by Ken Emata: a CHIP-8 emulator in Rust, a superscalar CPU pipeline simulator, an award-winning co-op puzzle game, an encrypted password manager, and more."
     />
 
     <!-- Open Graph -->
@@ -88,6 +88,23 @@
               <p class="project-links">
               <a href="https://github.com/emataa/kettle" target="_blank" rel="noopener">Source on GitHub ↗</a>
               <a href="./">Run it on the home page →</a>
+              </p>
+            </div>
+          </li>
+
+          <li class="project" id="pipeline">
+            <a class="project-shot project-shot--pipeline" href="https://github.com/emataa/305-Final" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/pipeline.svg?v=2" alt="Line chart of execution time by pipeline depth for three workload traces; time falls as depth rises from 1 to 4" width="840" height="450" decoding="async" loading="lazy" />
+            </a>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Superscalar CPU Pipeline</h2>
+                <time class="project-date" datetime="2026-03">Mar – Apr 2026</time>
+              </div>
+              <p class="project-desc">A trace-driven, cycle-by-cycle simulator of a 2-wide in-order superscalar pipeline in C++. It models data, control, and structural hazards across four pipeline depths, and indexes multi-million-instruction traces for fast seeking. Deeper pipelines cut runtime 31–40% across three workloads.</p>
+              <p class="project-tech">C++ · Computer Architecture · Make</p>
+              <p class="project-links">
+              <a href="https://github.com/emataa/305-Final" target="_blank" rel="noopener">Source on GitHub ↗</a>
               </p>
             </div>
           </li>

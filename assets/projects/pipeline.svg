@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<rect width="840" height="450" fill="#0d0f0c"/>
+<text x="86" y="48" fill="#f6efe6" font-size="21">execution time by pipeline depth</text>
+<text x="86" y="74" fill="#ad9fa8" font-size="14">mean of 6 runs per point · 2-wide in-order pipeline</text>
+<line x1="86" y1="388.0" x2="640" y2="388.0" stroke="#2b2b26" stroke-width="1"/>
+<text x="74" y="393.0" fill="#ad9fa8" font-size="14" text-anchor="end">0.6</text>
+<line x1="86" y1="308.0" x2="640" y2="308.0" stroke="#2b2b26" stroke-width="1"/>
+<text x="74" y="313.0" fill="#ad9fa8" font-size="14" text-anchor="end">0.8</text>
+<line x1="86" y1="228.0" x2="640" y2="228.0" stroke="#2b2b26" stroke-width="1"/>
+<text x="74" y="233.0" fill="#ad9fa8" font-size="14" text-anchor="end">1.0</text>
+<line x1="86" y1="148.0" x2="640" y2="148.0" stroke="#2b2b26" stroke-width="1"/>
+<text x="74" y="153.0" fill="#ad9fa8" font-size="14" text-anchor="end">1.2</text>
+<text x="74" y="94" fill="#ad9fa8" font-size="13" text-anchor="end">ms</text>
+<text x="86.0" y="418" fill="#ad9fa8" font-size="14" text-anchor="middle">D=1</text>
+<text x="270.7" y="418" fill="#ad9fa8" font-size="14" text-anchor="middle">D=2</text>
+<text x="455.3" y="418" fill="#ad9fa8" font-size="14" text-anchor="middle">D=3</text>
+<text x="640.0" y="418" fill="#ad9fa8" font-size="14" text-anchor="middle">D=4</text>
+<polyline points="86.0,170.2 270.7,199.6 455.3,311.6 640.0,313.8" fill="none" stroke="#45d19a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="170.2" r="4.5" fill="#0d0f0c" stroke="#45d19a" stroke-width="2.5"/>
+<circle cx="270.7" cy="199.6" r="4.5" fill="#0d0f0c" stroke="#45d19a" stroke-width="2.5"/>
+<circle cx="455.3" cy="311.6" r="4.5" fill="#0d0f0c" stroke="#45d19a" stroke-width="2.5"/>
+<circle cx="640.0" cy="313.8" r="4.5" fill="#0d0f0c" stroke="#45d19a" stroke-width="2.5"/>
+<text x="654.0" y="318.8" fill="#45d19a" font-size="14">compute_fp_1</text>
+<polyline points="86.0,149.0 270.7,228.2 455.3,326.2 640.0,342.8" fill="none" stroke="#a3b5f4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="149.0" r="4.5" fill="#0d0f0c" stroke="#a3b5f4" stroke-width="2.5"/>
+<circle cx="270.7" cy="228.2" r="4.5" fill="#0d0f0c" stroke="#a3b5f4" stroke-width="2.5"/>
+<circle cx="455.3" cy="326.2" r="4.5" fill="#0d0f0c" stroke="#a3b5f4" stroke-width="2.5"/>
+<circle cx="640.0" cy="342.8" r="4.5" fill="#0d0f0c" stroke="#a3b5f4" stroke-width="2.5"/>
+<text x="654.0" y="338.8" fill="#a3b5f4" font-size="14">srv_0</text>
+<polyline points="86.0,213.9 270.7,281.4 455.3,329.4 640.0,345.2" fill="none" stroke="#cfa8f2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86.0" cy="213.9" r="4.5" fill="#0d0f0c" stroke="#cfa8f2" stroke-width="2.5"/>
+<circle cx="270.7" cy="281.4" r="4.5" fill="#0d0f0c" stroke="#cfa8f2" stroke-width="2.5"/>
+<circle cx="455.3" cy="329.4" r="4.5" fill="#0d0f0c" stroke="#cfa8f2" stroke-width="2.5"/>
+<circle cx="640.0" cy="345.2" r="4.5" fill="#0d0f0c" stroke="#cfa8f2" stroke-width="2.5"/>
+<text x="654.0" y="362.2" fill="#cfa8f2" font-size="14">compute_int_0</text>
+</svg>
