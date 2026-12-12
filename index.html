@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#202734" />
+    <meta name="theme-color" content="#1b1a2e" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <title>Ken Emata</title>
     <meta
@@ -18,11 +18,14 @@
       property="og:description"
       content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
     />
-    <meta property="og:url" content="https://kenemata.com/" />
+    <meta property="og:url" content="https://www.kenemata.com/" />
     <meta
       property="og:image"
-      content="https://kenemata.com/assets/og-image.png"
+      content="https://www.kenemata.com/assets/og-image.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ken Emata, Computer Science at Simon Fraser University" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,14 +36,14 @@
     />
     <meta
       name="twitter:image"
-      content="https://kenemata.com/assets/og-image.png"
+      content="https://www.kenemata.com/assets/og-image.jpg"
     />
     <script>
       document.documentElement.classList.add("js");
     </script>
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=36" />
+    <link rel="stylesheet" href="style.css?v=47" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -108,141 +111,62 @@
         </div>
 
         <!-- Right Column: Kettle VM Window -->
-        <aside
-          class="kettle-window"
-          aria-label="Interactive CHIP-8 Emulator Preview"
-          data-reveal-child
-        >
-          <!-- Window Titlebar -->
+        <div class="hero-demo">
+        <aside class="kettle-window" aria-label="Interactive terminal">
           <div class="kettle-titlebar">
             <div class="window-dots" aria-hidden="true">
               <span class="dot dot--red"></span>
               <span class="dot dot--amber"></span>
               <span class="dot dot--green"></span>
             </div>
-            <span class="window-title">kettle — CHIP-8</span>
-            <div class="window-tabs" role="tablist" aria-label="Preview view">
-              <button
-                type="button"
-                class="win-tab is-active"
-                id="tab-vm"
-                role="tab"
-                aria-selected="true"
-                aria-controls="pane-vm"
-                data-tab-target="vm"
-              >
-                CHIP-8 VM
-              </button>
-              <button
-                type="button"
-                class="win-tab"
-                id="tab-zsh"
-                role="tab"
-                aria-selected="false"
-                aria-controls="pane-zsh"
-                tabindex="-1"
-                data-tab-target="zsh"
-              >
-                zsh
-              </button>
-            </div>
+            <span class="window-title">ken@pc — zsh</span>
           </div>
 
-          <!-- Tab 1: CHIP-8 VM View -->
-          <div
-            class="kettle-pane is-active"
-            id="pane-vm"
-            role="tabpanel"
-            aria-labelledby="tab-vm"
-          >
-            <div class="kettle-toolbar">
-              <div class="rom-group">
-                <span class="rom-label">ROM:</span>
-                <button
-                  type="button"
-                  class="rom-btn is-active"
-                  aria-pressed="true"
-                  data-rom="invaders"
-                >
-                  invaders.ch8
-                </button>
-                <button
-                  type="button"
-                  class="rom-btn"
-                  aria-pressed="false"
-                  data-rom="pong"
-                >
-                  pong.ch8
-                </button>
-                <button
-                  type="button"
-                  class="rom-btn"
-                  aria-pressed="false"
-                  data-rom="maze"
-                >
-                  10print_maze.ch8
-                </button>
-              </div>
-              <div class="ctrl-group">
-                <button type="button" class="ctrl-btn" id="btn-toggle">
-                  ⏸ Pause
-                </button>
-                <button type="button" class="ctrl-btn" id="btn-step">
-                  ⏭ Step
-                </button>
-              </div>
-            </div>
-
-            <div class="kettle-body">
-              <div class="kettle-screen-wrap">
-                <canvas
-                  id="chip8-canvas"
-                  width="512"
-                  height="256"
-                  role="img"
-                  aria-label="CHIP-8 emulator display running invaders.ch8"
-                >
-                  A CHIP-8 emulator display running a demo program.
-                </canvas>
-                <span class="vram-tag" id="vram-tag">64×32 VRAM · 600Hz</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tab 2: zsh -->
-          <div
-            class="kettle-pane"
-            id="pane-zsh"
-            role="tabpanel"
-            aria-labelledby="tab-zsh"
-            hidden
-          >
+          <div class="kettle-pane" id="pane-zsh">
             <div class="zsh-terminal" id="zsh-terminal">
-              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">cat Cargo.toml</span></p>
-              <pre class="out">[workspace]
-members = ["kettle_core", "frontend"]
-resolver = "2"</pre>
-              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">grep -n "^const" kettle_core/src/lib.rs | head -3</span></p>
-              <pre class="out">3:const NUM_REGS: usize = 16;
-4:const RAM_SIZE: usize = 4096;
-5:const STACK_SIZE: usize = 16;</pre>
-              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ <span class="cmd-text">cat ~/toolchain.toml</span></p>
-              <pre class="out">languages = ["Rust", "C", "C++", "Python", "TypeScript", "Java"]
-focus     = ["OS &amp; Networking", "Security", "Testing", "Systems"]</pre>
-              <p class="cmd"><span class="prompt">ken@sfu</span>:<span class="path">~/kettle</span>$ </p>
+              <div class="term-log" id="term-log" role="log" aria-live="polite">
+                <p class="out">Welcome to <span class="prompt">ken@pc</span>. Type <span class="kbd">help</span> to see what you can run, or tap a command below.</p>
+              </div>
+              <form class="term-line" id="term-form">
+                <span class="cmd" aria-hidden="true"><span class="prompt">ken@pc</span>:<span class="path">~</span><span class="sigil">$</span></span>
+                <input
+                  class="term-input"
+                  id="term-input"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  enterkeyhint="go"
+                  aria-label="Terminal command. Type help for the list."
+                />
+              </form>
+              <div class="term-chips" role="group" aria-label="Suggested commands">
+                <button type="button" data-cmd="help">help</button>
+                <button type="button" data-cmd="whoami">whoami</button>
+                <button type="button" data-cmd="projects">projects</button>
+                <button type="button" data-cmd="experience">experience</button>
+                <button type="button" data-cmd="kettle pong">kettle pong</button>
+                <button type="button" data-cmd="resume">resume</button>
+              </div>
             </div>
           </div>
 
-          <div class="kettle-footer">
-            <span><strong>kettle</strong> · a CHIP-8 emulator in Rust</span>
-            <a
-              href="https://github.com/emataa/kettle"
-              target="_blank"
-              rel="noopener"
-              >github.com/emataa/kettle ↗</a
-            >
+          <!-- kettle's screen: moved into the terminal when someone runs `kettle` -->
+          <div id="kettle-holder" hidden>
+            <figure class="kettle-run" id="kettle-run">
+              <canvas
+                id="chip8-canvas"
+                width="512"
+                height="256"
+                role="img"
+                aria-label="kettle, a CHIP-8 emulator, running invaders.ch8"
+              ></canvas>
+              <figcaption class="vram-tag" id="vram-tag">64×32 VRAM · 600Hz</figcaption>
+            </figure>
           </div>
         </aside>
+
+        </div>
       </section>
 
     </main>
@@ -259,6 +183,6 @@ focus     = ["OS &amp; Networking", "Security", "Testing", "Systems"]</pre>
       </div>
     </footer>
 
-    <script src="script.js?v=19"></script>
+    <script src="script.js?v=33"></script>
   </body>
 </html>

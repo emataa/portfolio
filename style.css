@@ -1,5 +1,5 @@
 /* =========================================================
-   Portfolio — navy, slate, sage and pale lime; Quicksand and Nunito Sans
+   Portfolio — lavender, blush, pink, ice and sky; Quicksand and Nunito Sans
    ========================================================= */
 
 /* Self-hosted: Quicksand (headings), Nunito Sans (text), JetBrains Mono (code) */
@@ -55,58 +55,59 @@
 :root {
   color-scheme: dark;
 
-  /* Palette: navy #202734, slate #36415A, sage #B7D894, pale lime #E0F8C7.
-     Navy is the page, a step toward slate the cards, slate the lines;
-     sage is the one accent (primary action, links, current page) and pale
-     lime its lighter highlight. Text is a near-white tinted toward the lime. */
+  /* Palette: lavender #CDB4DB, blush #FFC8DD, pink #FFAFCC, ice #BDE0FE,
+     sky #A2D2FF, on a deep twilight drawn from the lavender. Pink is the
+     primary action and the current page, sky the links and the terminal
+     prompt, blush the highlights, ice the secondary facts, lavender the
+     quieter text. */
 
   /* Surfaces */
-  --screen: #141922;
-  --bg: #202734;
-  --bg-glass: rgba(32, 39, 52, 0.86);
-  --bg-overlay: rgba(32, 39, 52, 0.97);
-  --sunken: #1a202b; /* image frames */
-  --surface: #2b3445; /* cards */
-  --surface-raised: #303a4d;
-  --surface-2: #303a4d;
-  --border: #36415a;
-  --border-hover: #56648a;
-  --card-border: #3a4660;
-  --screen-border: #36415a;
+  --screen: #141322;
+  --bg: #1b1a2e;
+  --bg-glass: rgba(27, 26, 46, 0.86);
+  --bg-overlay: rgba(27, 26, 46, 0.97);
+  --sunken: #161526; /* image frames */
+  --surface: #232238; /* cards */
+  --surface-raised: #2a2942;
+  --surface-2: #2a2942;
+  --border: #363552;
+  --border-hover: #cdb4db;
+  --card-border: #302f4a;
+  --screen-border: #363552;
 
   /* Text */
-  --ink: #eef6e4;
-  --ink-soft: #cbd5c8;
-  --muted: #a9b3c0; /* >=5.8:1 on navy and on cards */
+  --ink: #f7f4ff;
+  --ink-soft: #e6e0f2;
+  --muted: #cdb4db; /* lavender: >=8:1 on the page and on cards */
 
-  /* Primary action: sage with navy text */
-  --light: #b7d894;
-  --light-hover: #c8e4aa;
-  --on-light: #202734;
+  /* Primary action: pink with dark text */
+  --light: #ffafcc;
+  --light-hover: #ffc8dd;
+  --on-light: #1b1a2e;
 
-  /* Sage: interaction */
-  --accent: #b7d894;
-  --accent-hover: #e0f8c7;
-  --accent-dim: rgba(183, 216, 148, 0.16);
-  --accent-line: rgba(183, 216, 148, 0.5);
-  --accent-select: rgba(183, 216, 148, 0.35);
+  /* Sky: links and interaction */
+  --accent: #a2d2ff;
+  --accent-hover: #bde0fe;
+  --accent-dim: rgba(162, 210, 255, 0.12);
+  --accent-line: rgba(162, 210, 255, 0.45);
+  --accent-select: rgba(205, 180, 219, 0.45);
 
-  /* Highlight: sage underline, pale lime for awards */
-  --coral: #b7d894;
-  --amber: #e0f8c7;
-  --amber-dim: rgba(224, 248, 199, 0.1);
-  --amber-line: rgba(224, 248, 199, 0.4);
+  /* Pink: current page and awards */
+  --coral: #ffafcc;
+  --amber: #ffc8dd;
+  --amber-dim: rgba(255, 175, 204, 0.12);
+  --amber-line: rgba(255, 175, 204, 0.5);
 
-  /* Secondary facts (companies, stacks) */
-  --blue: #b7d894;
+  /* Ice: secondary facts (companies, stacks) */
+  --blue: #bde0fe;
 
-  /* The emulator window keeps its own set (see .kettle-window) */
-  --emerald: #b7d894;
-  --emerald-hover: #e0f8c7;
-  --emerald-dim: rgba(183, 216, 148, 0.14);
-  --emerald-line: rgba(183, 216, 148, 0.5);
-  --emerald-faint: rgba(183, 216, 148, 0.05);
-  --emerald-label: rgba(224, 248, 199, 0.85);
+  /* The terminal window keeps its own set (see .kettle-window) */
+  --emerald: #a2d2ff;
+  --emerald-hover: #ffc8dd;
+  --emerald-dim: rgba(162, 210, 255, 0.12);
+  --emerald-line: rgba(162, 210, 255, 0.45);
+  --emerald-faint: rgba(162, 210, 255, 0.05);
+  --emerald-label: rgba(255, 200, 221, 0.85);
 
   /* Window chrome keeps the macOS traffic lights */
   --dot-red: #ff5f57;
@@ -361,6 +362,19 @@ body::after {
   align-items: flex-start;
 }
 
+.hero-demo {
+  min-width: 0;
+}
+.kbd {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--accent);
+}
+
 
 
 
@@ -443,25 +457,27 @@ body::after {
    same values up through script.js. */
 .kettle-window {
   color-scheme: dark;
-  /* one accent inside the window: sage on deep navy */
-  --screen: #141922;
-  --screen-border: #36415a;
-  --sunken: #1a202b;
-  --surface: #262e3d;
-  --surface-raised: #2b3445;
-  --surface-2: #303a4d;
-  --border: #36415a;
-  --border-hover: #56648a;
-  --ink: #eef6e4;
-  --ink-soft: #cbd5c8;
-  --muted: #a9b3c0;
-  --blue: #cbd5c8;
-  --emerald: #b7d894;
-  --emerald-hover: #e0f8c7;
-  --emerald-dim: rgba(183, 216, 148, 0.14);
-  --emerald-line: rgba(183, 216, 148, 0.5);
-  --emerald-faint: rgba(183, 216, 148, 0.05);
-  --emerald-label: rgba(224, 248, 199, 0.85);
+  /* inside the terminal: sky prompts, blush highlights, a pink $ and pink pixels */
+  --pixel: #ffafcc;
+  --screen: #141322;
+  --screen-border: #363552;
+  --sunken: #181729;
+  --surface: #1e1d32;
+  --surface-raised: #25243c;
+  --surface-2: #2c2b46;
+  --border: #363552;
+  --border-hover: #cdb4db;
+  --ink: #f7f4ff;
+  --ink-soft: #e6e0f2;
+  --muted: #cdb4db;
+  --blue: #e6e0f2;
+  --accent: #a2d2ff;
+  --emerald: #a2d2ff;
+  --emerald-hover: #ffc8dd;
+  --emerald-dim: rgba(162, 210, 255, 0.12);
+  --emerald-line: rgba(162, 210, 255, 0.45);
+  --emerald-faint: rgba(162, 210, 255, 0.05);
+  --emerald-label: rgba(255, 200, 221, 0.85);
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -469,14 +485,14 @@ body::after {
   overflow: hidden;
   font-family: var(--mono);
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.2),
-    0 24px 56px rgba(0, 0, 0, 0.4);
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    0 24px 56px rgba(0, 0, 0, 0.45);
 }
 
 .kettle-titlebar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
   background: var(--surface-raised);
@@ -510,94 +526,15 @@ body::after {
   text-overflow: ellipsis;
 }
 
-.window-tabs {
-  display: flex;
-  gap: 6px;
-}
-.win-tab {
-  background: var(--surface-2);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 10px;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  line-height: 1.15;
-  white-space: nowrap;
-  cursor: pointer;
-  text-align: center;
-}
-.win-tab.is-active {
-  color: var(--emerald-hover); /* lighter emerald keeps AA on the tint */
-  border-color: var(--emerald-line);
-  background: var(--emerald-dim);
-}
-
-.kettle-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--fs-label);
-}
-
-.rom-group,
-.ctrl-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.rom-label {
-  color: var(--muted);
-  margin-right: 2px;
-}
-
-.rom-btn,
-.ctrl-btn {
-  background: var(--surface-2);
-  color: var(--ink-soft);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  padding: 4px 9px;
-  font-family: var(--mono);
-  font-size: var(--fs-label);
-  cursor: pointer;
-}
-.rom-btn:hover,
-.ctrl-btn:hover {
-  color: var(--ink);
-  border-color: var(--border-hover);
-}
-.rom-btn.is-active {
-  color: var(--emerald-hover); /* lighter emerald keeps AA on the tint */
-  border-color: var(--emerald-line);
-  background: var(--emerald-dim);
-}
-
-.kettle-body {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  padding: 16px;
-}
-
-.kettle-screen-wrap {
-  background: var(--screen);
+/* kettle's screen, shown inside the terminal output when `kettle` runs */
+.kettle-run {
+  max-width: 440px;
+  margin: 6px 0 2px;
+  padding: 8px;
   border: 1px solid var(--screen-border);
   border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  min-width: 0;
+  background: var(--sunken);
 }
-
 #chip8-canvas {
   width: 100%;
   height: auto;
@@ -605,48 +542,38 @@ body::after {
   image-rendering: pixelated;
   display: block;
 }
-
 .vram-tag {
-  /* caption under the display, so it never covers game pixels */
-  align-self: flex-end;
+  margin-top: 6px;
+  text-align: right;
   line-height: 1;
   font-size: var(--fs-label);
   color: var(--emerald-label);
-  pointer-events: none;
 }
 
-
-
-
-
-
 .zsh-terminal {
-  padding: 18px 20px 20px;
+  padding: 18px 20px 16px;
   background: var(--screen);
   font-size: var(--fs-code);
   line-height: 1.65;
-  min-height: 300px;
+  height: 380px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  cursor: text;
+  display: flex;
+  flex-direction: column;
+}
+.zsh-terminal .cmd,
+.zsh-terminal .out {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .zsh-terminal .cmd {
   color: var(--ink);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
-.zsh-terminal .cmd + .out {
-  margin: 2px 0 12px;
-}
-/* Output sits flush, like a real shell, not in a box */
-.zsh-terminal pre.out {
-  padding: 0;
-  background: none;
-  border: 0;
+.zsh-terminal .out {
   color: var(--ink-soft);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-/* While a command is typing, the lines after it wait unseen */
-.zsh-terminal .is-pending {
-  visibility: hidden;
 }
 .zsh-terminal .prompt {
   color: var(--emerald);
@@ -654,23 +581,77 @@ body::after {
 .zsh-terminal .path {
   color: var(--blue);
 }
-
-.kettle-footer {
-  padding: 10px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--sunken);
-  font-size: var(--fs-label);
-  color: var(--muted);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+.zsh-terminal .sigil {
+  color: var(--coral);
 }
-.kettle-footer strong {
+.zsh-terminal a {
+  color: var(--emerald);
+  text-decoration: underline;
+  text-decoration-color: var(--emerald-line);
+  text-underline-offset: 3px;
+}
+.zsh-terminal a:hover {
+  color: var(--emerald-hover);
+}
+.zsh-terminal .row {
+  display: grid;
+  grid-template-columns: var(--col, 14ch) minmax(0, 1fr);
+  column-gap: 1ch;
+}
+.t-key { color: var(--emerald); }
+.t-val { color: var(--emerald-hover); }
+.t-dim { color: var(--muted); }
+.t-name { color: var(--ink); font-weight: 500; }
+
+.term-line {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+}
+.term-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  caret-color: var(--emerald);
+}
+.term-input:focus {
+  outline: none;
+}
+.term-line:focus-within .cmd {
+  text-decoration: underline;
+  text-decoration-color: var(--emerald-line);
+  text-underline-offset: 4px;
+}
+
+/* Tap-to-run suggestions, pinned under the prompt */
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.term-chips button {
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease-out);
+}
+.term-chips button:hover {
+  border-color: var(--emerald-line);
   color: var(--ink);
 }
-.kettle-footer a {
-  color: var(--emerald);
+.term-chips button:active {
+  transform: scale(0.97);
 }
 
 /* =========================================================
@@ -968,10 +949,10 @@ body::after {
     transform: none;
   }
 }
-.hero-intro > :nth-child(2) { --d: 50ms; }
+.hero-intro > :nth-child(2) { --d: 30ms; }
 .hero-intro > :nth-child(3) { --d: 100ms; }
 .hero-intro > :nth-child(4) { --d: 140ms; }
-.hero > .kettle-window { --d: 80ms; }
+.hero-demo > .kettle-window { --d: 80ms; }
 
 /* Inner pages: the title, then the content, rise in once on load */
 .page-section > [data-reveal-child]:nth-child(2) { --d: 90ms; }
@@ -1004,8 +985,7 @@ body::after {
 .contact-links a,
 .contact-line a,
 .hero-email a,
-.footer-links a,
-.kettle-footer a {
+.footer-links a {
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
   padding-bottom: 2px;
   transition:
@@ -1016,33 +996,19 @@ body::after {
 .contact-links a:hover,
 .contact-line a:hover,
 .hero-email a:hover,
-.footer-links a:hover,
-.kettle-footer a:hover {
+.footer-links a:hover {
   background-size: 100% 1px;
 }
 
 /* Press feedback: every pressable control acknowledges the press before
    the click lands. Tiny scale, fast ease-out; release retargets smoothly. */
 .btn,
-.rom-btn,
-.ctrl-btn,
-.win-tab,
 .nav-toggle {
   transition-property: color, background-color, border-color, transform;
   transition-duration: 0.16s;
   transition-timing-function: var(--ease-out);
 }
-/* Emulator tabs and ROMs flip colour instantly, like the terminal they sit
-   in: they switch by keyboard too, and a fade there reads as lag. Only the
-   press animates. */
-.rom-btn,
-.win-tab {
-  transition-property: transform;
-}
 .btn:active,
-.rom-btn:active,
-.ctrl-btn:active,
-.win-tab:active,
 .nav-toggle:active {
   transform: scale(0.97);
 }
@@ -1061,9 +1027,6 @@ body::after {
     transition: opacity 0.2s linear;
   }
   .btn:active,
-  .rom-btn:active,
-  .ctrl-btn:active,
-  .win-tab:active,
   .nav-toggle:active {
     transform: none;
   }
@@ -1085,34 +1048,10 @@ body::after {
   .container {
     padding: 0 20px;
   }
+  .term-input {
+    font-size: 16px;
+  }
 
-  /* Emulator window: tabs drop to their own full-width row */
-  .kettle-titlebar {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  .window-title {
-    flex: 1;
-    min-width: 0;
-  }
-  .window-tabs {
-    order: 3;
-    width: 100%;
-  }
-  .win-tab {
-    flex: 1;
-    min-height: 36px;
-  }
-  .kettle-toolbar,
-  .kettle-body,
-  .kettle-footer {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .kettle-body {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
   .page {
     padding-top: calc(var(--header-h) + 36px);
   }
@@ -1203,21 +1142,16 @@ body::after {
 /* Touch screens: enlarge small controls and inline links to comfortable
    tap areas without changing their visual size. */
 @media (pointer: coarse) {
-  .rom-btn,
-  .ctrl-btn {
-    min-height: 40px;
-    padding: 6px 12px;
-  }
-  .win-tab {
-    min-height: 40px;
+  .term-chips button {
+    min-height: 36px;
+    padding: 6px 11px;
   }
   .brand,
   .project-links a,
   .footer-links a,
   .hero-email a,
   .contact-line a,
-  .contact-links a,
-  .kettle-footer a {
+  .contact-links a {
     display: inline-block;
     padding-block: 12px;
     margin-block: -12px;

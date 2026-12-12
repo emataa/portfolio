@@ -66,101 +66,202 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // 4. Window Tabs (CHIP-8 VM vs zsh // inspect)
-  const tabBtns = [...document.querySelectorAll("[data-tab-target]")];
-  const paneVm = document.getElementById("pane-vm");
-  const paneZsh = document.getElementById("pane-zsh");
+  // 4. The terminal. kettle (the emulator, section 5) registers itself here
+  // so the `kettle` command can run it inside the terminal output.
+  let kettleApi = null;
 
-  // The zsh pane replays its session the first time it opens: commands
-  // type out, each output block lands after it. Any click or key in the pane,
-  // or reduced motion, shows it all at once.
+  // The zsh pane is a small interactive shell: visitors type commands (or
+  // tap the suggestions) to read about Ken, and `kettle <rom>` drives the
+  // emulator in the other tab. Output is built from DOM nodes, never from
+  // HTML strings, so whatever is typed is only ever shown as text.
   const term = document.getElementById("zsh-terminal");
-  let termPlayed = false;
-  const playTerminal = () => {
-    if (!term || termPlayed) return;
-    termPlayed = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lines = [...term.children];
-    const cmds = lines.map((l) => l.querySelector(".cmd-text"));
-    const full = cmds.map((c) => (c ? c.textContent : ""));
-    lines.forEach((l, i) => {
-      if (i > 0) l.classList.add("is-pending");
-      if (cmds[i]) cmds[i].textContent = "";
-    });
-    term.setAttribute("aria-busy", "true");
-    let i = 0;
-    let ch = 0;
-    let timer = 0;
-    const finish = () => {
-      clearTimeout(timer);
-      lines.forEach((l, k) => {
-        l.classList.remove("is-pending");
-        if (cmds[k]) cmds[k].textContent = full[k];
-      });
-      term.removeAttribute("aria-busy");
-      term.removeEventListener("pointerdown", finish);
-      paneZsh?.removeEventListener("keydown", finish);
-    };
-    const tick = () => {
-      if (i >= lines.length) return finish();
-      const line = lines[i];
-      line.classList.remove("is-pending");
-      const c = cmds[i];
-      if (c && ch < full[i].length) {
-        ch += 1;
-        c.textContent = full[i].slice(0, ch);
-        timer = setTimeout(tick, 22);
-        return;
+  const termLog = document.getElementById("term-log");
+  const termForm = document.getElementById("term-form");
+  const termInput = document.getElementById("term-input");
+  const RESUME = "assets/kenneth-emata-resume.pdf";
+  const ROM_NAMES = { invaders: "invaders.ch8", pong: "pong.ch8", maze: "10print_maze.ch8" };
+
+  // a part is plain text, or { text, cls } for colour, or { text, href } for a link
+  const line = (...parts) => {
+    const p = document.createElement("p");
+    p.className = "out";
+    for (const part of parts) {
+      if (typeof part === "string") { p.append(part); continue; }
+      const el = document.createElement(part.href ? "a" : "span");
+      el.textContent = part.text;
+      if (part.cls) el.className = part.cls;
+      if (part.href) {
+        el.href = part.href;
+        if (/^https?:|\.pdf$/.test(part.href)) { el.target = "_blank"; el.rel = "noopener"; }
       }
-      // a beat after Enter, then output arrives a line at a time
-      const wasCmd = !!c;
-      i += 1;
-      ch = 0;
-      timer = setTimeout(tick, wasCmd ? 180 : 70);
-    };
-    term.addEventListener("pointerdown", finish);
-    paneZsh?.addEventListener("keydown", finish);
-    timer = setTimeout(tick, 250);
-  };
-
-  const selectTab = (btn, { focus = false } = {}) => {
-    const target = btn.getAttribute("data-tab-target");
-    tabBtns.forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", String(on));
-      b.tabIndex = on ? 0 : -1; // roving tabindex: one tab stop for the list
-    });
-    if (paneVm && paneZsh) {
-      paneVm.hidden = target !== "vm";
-      paneZsh.hidden = target !== "zsh";
+      p.append(el);
     }
-    if (target === "zsh") playTerminal();
-    if (focus) btn.focus();
+    return p;
+  };
+  // two columns: the first a fixed width in ch, the second wraps inside its own column
+  const row = (width, first, ...rest) => {
+    const p = line(first, ...rest);
+    p.classList.add("row");
+    p.style.setProperty("--col", `${width}ch`);
+    // both cells are elements: a bare whitespace text node would not become a grid cell
+    const [head, ...tail] = p.childNodes;
+    const cell = document.createElement("span");
+    cell.append(head);
+    const body = document.createElement("span");
+    body.append(...tail);
+    p.replaceChildren(cell, body);
+    return p;
+  };
+  const gap =() => line(" ");
+  const k = (text) => ({ text, cls: "t-key" });
+  const v = (text) => ({ text, cls: "t-val" });
+  const dim = (text) => ({ text, cls: "t-dim" });
+
+  const HELP = [
+    ["whoami", "who I am"],
+    ["experience", "where I've worked"],
+    ["projects", "what I've built"],
+    ["skills", "languages and tools"],
+    ["kettle [rom]", "run my emulator: invaders, pong or maze"],
+    ["resume", "open my resume (PDF)"],
+    ["contact", "email, LinkedIn, GitHub"],
+    ["clear", "clear the screen"],
+  ];
+
+  const commands = {
+    help: () => [
+      line("Commands you can run:"),
+      ...HELP.map(([c, d]) => row(14, k(c), dim(d))),
+    ],
+    whoami: () => [
+      line({ text: "Ken Emata", cls: "t-name" }),
+      line("Computer Science @ Simon Fraser University, Vancouver"),
+    ],
+    experience: () => [
+      row(16, v("Oct 2026 – now"), "QA Developer Intern ", dim("@ Big Bazzaar")),
+      row(16, " ", dim("Python, pytest, Selenium, Playwright · E2E tests for a React marketplace")),
+      row(16, v("Jun 2025 – now"), "Classroom Facilitator & Curriculum Developer ", dim("@ STEMA")),
+      row(16, " ", dim("Python, JavaScript, Scratch and robotics lessons for 30+ students")),
+    ],
+    projects: () => [
+      ...[
+        ["kettle/", "CHIP-8 emulator in Rust", "https://github.com/emataa/kettle"],
+        ["cubic/", "co-op puzzle game, Best Design @ StormHacks 2026", "https://playcubic.tech/"],
+        ["cpu-pipeline/", "superscalar CPU pipeline simulator in C++", "https://github.com/emataa/305-Final"],
+        ["connect-four/", "Connect Four over raw TCP sockets", "https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main"],
+        ["cellar/", "CLI password manager", "https://github.com/emataa/cellar"],
+        ["turtle-trips/", "AI travel planner", "https://github.com/ltanafranca1004/Turtle-Trips-AI"],
+        ["marketmimic/", "stock trading simulator", "https://github.com/munir-nuggets/CMPT276-project"],
+      ].map(([n, d, href]) => row(15, { text: n, href, cls: "t-key" }, dim(d))),
+      line(dim("More detail on the "), { text: "Projects page", href: "projects.html" }, dim(".")),
+    ],
+    skills: () => [
+      line(k("languages "), " = ", v('["Rust", "C", "C++", "Python", "TypeScript", "Java"]')),
+      line(k("frameworks"), " = ", v('["React", "Node.js", "Flask", "Socket.io", "WebRTC"]')),
+      line(k("testing   "), " = ", v('["Playwright", "Selenium", "GoogleTest", "Hypothesis"]')),
+      line(k("tools     "), " = ", v('["Git", "Docker", "Linux", "Supabase", "Neovim"]')),
+    ],
+    contact: () => [
+      row(10, k("email"), { text: "kea31@sfu.ca", href: "mailto:kea31@sfu.ca" }),
+      row(10, k("linkedin"), { text: "in/kenemata", href: "https://www.linkedin.com/in/kenemata/" }),
+      row(10, k("github"), { text: "emataa", href: "https://github.com/emataa" }),
+    ],
+    resume: () => {
+      window.open(RESUME, "_blank", "noopener");
+      return [line("Opening ", { text: "kenneth-emata-resume.pdf", href: RESUME }, dim(" in a new tab"))];
+    },
+    kettle: (args) => {
+      const arg = (args[0] || "invaders").toLowerCase();
+      if (arg === "stop" || arg === "q" || arg === "quit") {
+        kettleApi?.stop();
+        return [line(dim("kettle: stopped"))];
+      }
+      if (arg === "ls" || arg === "--list") {
+        return [line("ROMs: ", v("invaders"), dim(" · "), v("pong"), dim(" · "), v("maze"))];
+      }
+      const want = arg.replace(/\.ch8$/, "").replace(/^10print_/, "");
+      if (!ROM_NAMES[want] || !kettleApi) {
+        return [line("kettle: no ROM called ", v(args[0])), line(dim("try: kettle invaders · kettle pong · kettle maze"))];
+      }
+      const hz = kettleApi.start(want);
+      return [
+        line(dim("kettle: "), "running ", v(ROM_NAMES[want]), dim(` at ${hz}Hz · `), k("kettle stop"), dim(" to stop")),
+        kettleApi.screen,
+      ];
+    },
+    sudo: () => [line("ken is not in the sudoers file. This incident will be reported… to ", { text: "kea31@sfu.ca", href: "mailto:kea31@sfu.ca" })],
+  };
+  const aliases = {
+    ls: "projects", "ls ~/projects": "projects", "cat ~/toolchain.toml": "skills", toolchain: "skills",
+    "cat ~/experience": "experience", work: "experience", email: "contact", "?": "help", man: "help",
+    "./kettle": "kettle", "cargo run": "kettle",
   };
 
-  tabBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => selectTab(btn));
-    btn.addEventListener("keydown", (e) => {
-      const last = tabBtns.length - 1;
-      const next = {
-        ArrowRight: idx === last ? 0 : idx + 1,
-        ArrowLeft: idx === 0 ? last : idx - 1,
-        Home: 0,
-        End: last,
-      }[e.key];
-      if (next === undefined) return;
+  const clearLog = () => {
+    kettleApi?.park();
+    termLog.replaceChildren();
+  };
+
+  const history = [];
+  let histAt = 0;
+  const run = (raw) => {
+    const input = raw.trim().replace(/\s+/g, " ");
+    const echo = line({ text: "ken@pc", cls: "prompt" }, ":", { text: "~", cls: "path" }, { text: "$", cls: "sigil" }, " ", input);
+    echo.className = "cmd";
+    termLog.append(echo);
+    if (input) { history.push(input); histAt = history.length; }
+    if (!input) return;
+    const resolved = aliases[input.toLowerCase()] || input;
+    const [name, ...args] = resolved.split(" ");
+    const cmd = name.toLowerCase();
+    if (cmd === "clear") { clearLog(); return; }
+    const out = commands[cmd]
+      ? commands[cmd](args)
+      : [line("zsh: command not found: ", v(name)), line(dim("Type "), k("help"), dim(" for the list."))];
+    termLog.append(...out, gap());
+    term.scrollTop = term.scrollHeight;
+    // the emulator's screen may still be laying out: scroll again next frame
+    requestAnimationFrame(() => { term.scrollTop = term.scrollHeight; });
+  };
+
+  if (term && termLog && termForm && termInput) {
+    termForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      selectTab(tabBtns[next], { focus: true });
+      run(termInput.value);
+      termInput.value = "";
     });
-  });
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        if (!history.length) return;
+        e.preventDefault();
+        histAt = Math.max(0, Math.min(history.length, histAt + (e.key === "ArrowUp" ? -1 : 1)));
+        termInput.value = history[histAt] || "";
+      } else if (e.key === "Tab" && termInput.value.trim()) {
+        // complete a unique command name; an empty line keeps Tab for focus
+        const typed = termInput.value.trim().toLowerCase();
+        const hits = [...Object.keys(commands), "clear"].filter((c) => c.startsWith(typed));
+        if (hits.length === 1 && hits[0] !== typed) { e.preventDefault(); termInput.value = hits[0] + " "; }
+      } else if (e.key === "l" && e.ctrlKey) {
+        e.preventDefault();
+        clearLog();
+      }
+    });
+    term.querySelectorAll("[data-cmd]").forEach((chip) =>
+      chip.addEventListener("click", (e) => {
+        run(chip.getAttribute("data-cmd"));
+        // mouse users carry on typing; keyboard and touch users keep their place
+        if (e.detail > 0 && window.matchMedia("(pointer: fine)").matches) termInput.focus({ preventScroll: true });
+      }),
+    );
+    // a click anywhere on the screen (not on a link or chip) puts the caret in the prompt
+    term.addEventListener("click", (e) => {
+      if (!e.target.closest("a, button") && !window.getSelection()?.toString()) termInput.focus();
+    });
+  }
 
   // 5. Interactive CHIP-8 VM Interpreter
   const canvas = document.getElementById("chip8-canvas");
-  const btnToggle = document.getElementById("btn-toggle");
-  const btnStep = document.getElementById("btn-step");
-  const romBtns = document.querySelectorAll("[data-rom]");
-  if (!canvas || !btnToggle || !btnStep) return;
+  if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
   const W = 64,
@@ -352,9 +453,9 @@
   const token = (name, fallback) =>
     rootStyle.getPropertyValue(name).trim() || fallback;
   const COLORS = {
-    screen: token("--screen", "#141922"),
-    scanline: token("--emerald-faint", "rgba(183, 216, 148, 0.05)"),
-    pixel: token("--emerald", "#b7d894"),
+    screen: token("--screen", "#141322"),
+    scanline: token("--emerald-faint", "rgba(162, 210, 255, 0.05)"),
+    pixel: token("--pixel", "#ffafcc"),
   };
 
   const render = () => {
@@ -381,7 +482,7 @@
     }
   };
 
-  let running = true;
+  let running = false;
   let last = -1,
     acc = 0;
   const FRAME_MS = 1000 / 60;
@@ -391,7 +492,6 @@
     running = on;
     acc = 0;
     last = -1; // reset so next frame doesn't spike
-    btnToggle.textContent = on ? "⏸ Pause" : "▶ Resume";
   };
 
   // The emulator is a nonessential loop: do no work while it's off-screen.
@@ -480,64 +580,39 @@
     }
   };
 
-  btnToggle.addEventListener("click", () => setRunning(!running));
-  btnStep.addEventListener("click", () => {
-    setRunning(false);
-    step();
-    render();
-  });
-
   // The VRAM tag reports the real clock: instructions per frame × 60Hz
   const vramTag = document.getElementById("vram-tag");
-  const setClockTag = () => {
-    if (vramTag) vramTag.textContent = `64×32 VRAM · ${rom.ipf * 60}Hz`;
+  const screen = document.getElementById("kettle-run");
+  const holder = document.getElementById("kettle-holder");
+  const ROM_FILES = { invaders: "invaders.ch8", pong: "pong.ch8", maze: "10print_maze.ch8" };
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  kettleApi = {
+    screen,
+    // load a ROM and run it; returns the clock in Hz
+    start(key) {
+      load(ROMS[key] || ROMS.invaders);
+      canvas.setAttribute("aria-label", `kettle, a CHIP-8 emulator, running ${ROM_FILES[key]}`);
+      if (vramTag) vramTag.textContent = `64×32 VRAM · ${rom.ipf * 60}Hz`;
+      setRunning(true);
+      if (!reduceMotion) {
+        boot.pending = true; // the CRT power-on plays each time a ROM starts
+        boot.start = -1;
+      } else {
+        render();
+      }
+      return rom.ipf * 60;
+    },
+    stop() {
+      setRunning(false);
+    },
+    // take the screen out of the terminal (on clear) without losing it
+    park() {
+      setRunning(false);
+      if (holder && screen) holder.append(screen);
+    },
   };
 
-  romBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-rom");
-      romBtns.forEach((b) => {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      canvas.setAttribute(
-        "aria-label",
-        `CHIP-8 emulator display running ${btn.textContent.trim()}`,
-      );
-      boot.pending = false;
-      load(ROMS[key] || ROMS.invaders);
-      setClockTag();
-      render();
-      // Brief dim confirms the cartridge swap (opacity only, so it stays
-      // under reduced motion too).
-      canvas.animate?.([{ opacity: 0.15 }, { opacity: 1 }], {
-        duration: 180,
-        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
-      });
-    });
-  });
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-
-  const initialKey =
-    document.querySelector("[data-rom].is-active")?.getAttribute("data-rom") ||
-    "invaders";
-  load(ROMS[initialKey] || ROMS.invaders);
-
-  if (reduceMotion) {
-    // Start paused on a meaningful frame instead of a blank screen; the
-    // visitor can press Resume to run it.
-    for (let f = 0; f < 60; f++) {
-      for (let k = 0; k < rom.ipf; k++) step();
-      if (m.dt > 0) m.dt--;
-    }
-    setRunning(false);
-  } else {
-    setRunning(true);
-    boot.pending = true;
-  }
-  if (!boot.pending) render();
   requestAnimationFrame(frame);
 })();
