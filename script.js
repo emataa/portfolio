@@ -138,9 +138,9 @@
       line("Computer Science @ Simon Fraser University, Vancouver"),
     ],
     experience: () => [
-      row(16, v("Oct 2026 – now"), "QA Developer Intern ", dim("@ Big Bazzaar")),
-      row(16, " ", dim("Python, pytest, Selenium, Playwright · E2E tests for a React marketplace")),
-      row(16, v("Jun 2025 – now"), "Classroom Facilitator & Curriculum Developer ", dim("@ STEMA")),
+      row(16, v("Oct – Dec 2026"), "Software QA Developer Intern ", dim("@ Big Bazzaar")),
+      row(16, " ", dim("Playwright, GitHub Actions · 0 → 95 tests, 12 → 0 vulnerabilities")),
+      row(16, v("Jun 2025 – now"), "Coding Teacher ", dim("@ STEMA")),
       row(16, " ", dim("Python, JavaScript, Scratch and robotics lessons for 30+ students")),
     ],
     projects: () => [
@@ -158,8 +158,8 @@
     skills: () => [
       line(k("languages "), " = ", v('["Rust", "C", "C++", "Python", "TypeScript", "Java"]')),
       line(k("frameworks"), " = ", v('["React", "Node.js", "Flask", "Socket.io", "WebRTC"]')),
-      line(k("testing   "), " = ", v('["Playwright", "Selenium", "GoogleTest", "Hypothesis"]')),
-      line(k("tools     "), " = ", v('["Git", "Docker", "Linux", "Supabase", "Neovim"]')),
+      line(k("testing   "), " = ", v('["Playwright", "axe-core", "Selenium", "pytest"]')),
+      line(k("tools     "), " = ", v('["Git", "GitHub Actions", "Docker", "Linux", "Neovim"]')),
     ],
     contact: () => [
       row(10, k("email"), { text: "kea31@sfu.ca", href: "mailto:kea31@sfu.ca" }),

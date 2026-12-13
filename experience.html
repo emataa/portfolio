@@ -8,7 +8,7 @@
     <title>Experience // Ken Emata</title>
     <meta
       name="description"
-      content="Ken Emata: QA developer intern at Big Bazzaar and curriculum developer at STEMA Learning."
+      content="Ken Emata: software QA developer intern at Big Bazzaar and coding teacher at STEMA Learning Centre."
     />
 
     <!-- Open Graph -->
@@ -83,38 +83,50 @@
           <li class="exp-card">
             <div class="exp-header">
               <div>
-                <h2 class="entry-title">QA Developer Intern</h2>
-                <span class="entry-org">Big Bazzaar — Remote</span>
+                <h2 class="entry-title">Software QA Developer Intern</h2>
+                <span class="entry-org">Big Bazzaar — Ottawa, ON (Remote)</span>
               </div>
-              <span class="entry-year">Oct 2026 – Present</span>
+              <span class="entry-year">Oct – Dec 2026</span>
             </div>
             <ul class="entry-bullets">
               <li>
-                Audited the front end of a React and Vite marketplace, finding
-                15 dependency vulnerabilities, 0 automated tests, and 40 pop-up
-                error alerts.
+                Took a React/Vite marketplace from 0 automated tests to 95 by
+                building a GitHub Actions pipeline that runs 5 checks on every
+                push: lint and build, security audit, 19 backend tests and 76
+                Playwright browser tests.
               </li>
               <li>
-                Ranked each issue by business impact and wrote a plain-language
-                audit for non-technical stakeholders, linking technical risks to
-                revenue and customer trust.
+                Cut browser test time by about 97% (50 minutes with 4 failures
+                to 1.3 minutes, all passing) by blocking outside network calls,
+                mocking the API with test data and running tests in parallel.
               </li>
               <li>
-                Developing a headless E2E test suite in Python (pytest,
-                Selenium) against a separate Supabase test project and Optty
-                payment sandbox, adding data-testid attributes and tests for
-                cart stock checks, /admin route protection, and blocked payment
-                widget scripts.
+                Reduced dependency vulnerabilities from 12 to 0 (2 critical) by
+                updating packages and replacing a library that pulled in an
+                unsafe archive tool, then added a CI security gate and weekly
+                Dependabot updates.
+              </li>
+              <li>
+                Tripled browser coverage from 26 to 76 tests with axe
+                accessibility scans (WCAG 2.1 AA) and phone-size runs, then
+                fixed the 3 accessibility bugs they found, including home-page
+                text screen readers skipped.
+              </li>
+              <li>
+                Replaced all 40 pop-up error alerts with on-page notices and
+                accessible confirm dialogs across the shop, cart, seller portal
+                and admin dashboard, after auditing the front end and ranking
+                risks for non-technical stakeholders.
               </li>
             </ul>
-            <p class="entry-tech">Python · pytest · Selenium · React · Vite · Supabase · Optty sandbox</p>
+            <p class="entry-tech">Playwright · axe-core · Node test runner · GitHub Actions · Dependabot · React · Vite · Tailwind · Supabase</p>
           </li>
 
           <li class="exp-card">
             <div class="exp-header">
               <div>
-                <h2 class="entry-title">Classroom Facilitator / Curriculum Developer</h2>
-                <span class="entry-org">STEMA Learning — Surrey, BC</span>
+                <h2 class="entry-title">Coding Teacher</h2>
+                <span class="entry-org">STEMA Learning Centre — Surrey, BC</span>
               </div>
               <span class="entry-year">Jun 2025 – Present</span>
             </div>
@@ -154,6 +166,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=33"></script>
+    <script src="script.js?v=34"></script>
   </body>
 </html>
