@@ -1202,3 +1202,81 @@ body::after {
 .entry-links {
   margin: 16px 0 0;
 }
+
+/* About: text beside two photos on desktop, stacked on phones */
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 48px;
+  align-items: start;
+}
+.about-slider {
+  min-width: 0;
+}
+.about-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: var(--surface);
+}
+.about-track::-webkit-scrollbar {
+  display: none;
+}
+.about-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.about-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+.about-track img:first-child {
+  object-position: 75% 50%;
+}
+.about-track img:last-child {
+  object-position: 25% 45%;
+}
+.about-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+.about-dots button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.about-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background-color 150ms ease;
+}
+.about-dots button[aria-current="true"]::before {
+  background: var(--light);
+}
+@media (max-width: 860px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-slider {
+    max-width: 420px;
+  }
+}

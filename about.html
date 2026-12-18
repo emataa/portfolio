@@ -43,7 +43,7 @@
     </script>
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=48" />
+    <link rel="stylesheet" href="style.css?v=51" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -78,7 +78,8 @@
       <!-- ============ ABOUT ============ -->
       <section id="about" class="page-section reveal" data-reveal>
         <h1 class="page-title" data-reveal-child>About</h1>
-        <div class="prose" data-reveal-child>
+        <div class="about-layout" data-reveal-child>
+          <div class="prose">
           <p>
             I'm a fourth-year CS student at Simon Fraser University who enjoys
             figuring out how software works under the hood, especially operating
@@ -97,6 +98,20 @@
             home I've got my cat, Lucky, and wherever I go, I usually already
             have the food spots figured out.
           </p>
+          </div>
+
+          <div class="about-slider">
+            <div class="about-track" id="about-track" role="region" aria-label="Photos, scroll sideways for more" tabindex="0">
+              <img src="assets/about-hike.jpg" width="800" height="1066" decoding="async"
+                alt="Ken sitting on a boulder on a mountain trail, smiling back at the camera, with a valley and sunset clouds behind him">
+              <img src="assets/about-coach.jpg" width="800" height="1188" decoding="async" loading="lazy"
+                alt="Ken crouching courtside, talking to his youth basketball team during a timeout">
+            </div>
+            <div class="about-dots" id="about-dots">
+              <button type="button" aria-label="Show photo 1" aria-current="true"></button>
+              <button type="button" aria-label="Show photo 2"></button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -142,6 +157,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=35"></script>
+    <script src="script.js?v=36"></script>
   </body>
 </html>

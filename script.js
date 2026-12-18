@@ -616,3 +616,32 @@
 
   requestAnimationFrame(frame);
 })();
+
+// About photos: one at a time, swipe or scroll sideways; dots jump and show position
+(() => {
+  "use strict";
+  const track = document.getElementById("about-track");
+  const dots = document.getElementById("about-dots");
+  if (!track || !dots) return;
+  const buttons = [...dots.querySelectorAll("button")];
+  const slides = [...track.children];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  buttons.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
+      track.scrollTo({ left: slides[i].offsetLeft, behavior: still.matches ? "auto" : "smooth" });
+    });
+  });
+
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const i = slides.indexOf(entry.target);
+        buttons.forEach((b, j) => b.setAttribute("aria-current", String(i === j)));
+      }
+    },
+    { root: track, threshold: 0.6 }
+  );
+  slides.forEach((s) => seen.observe(s));
+})();
