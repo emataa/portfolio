@@ -1172,3 +1172,33 @@ body::after {
     transition: opacity 0.15s linear;
   }
 }
+
+/* Results row on an experience card */
+.exp-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.exp-results div {
+  background: var(--sunken);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.exp-results dt {
+  font-family: var(--display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.exp-results dd {
+  margin: 2px 0 0;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+.entry-links {
+  margin: 16px 0 0;
+}

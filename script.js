@@ -139,7 +139,7 @@
     ],
     experience: () => [
       row(16, v("Oct – Dec 2026"), "Software QA Developer Intern ", dim("@ Big Bazzaar")),
-      row(16, " ", dim("Playwright, GitHub Actions · 0 → 95 tests, 12 → 0 vulnerabilities")),
+      row(16, " ", dim("Playwright, GitHub Actions · 0 → 63 tests, 12 → 0 vulnerabilities")),
       row(16, v("Jun 2025 – now"), "Coding Teacher ", dim("@ STEMA")),
       row(16, " ", dim("Python, JavaScript, Scratch and robotics lessons for 30+ students")),
     ],

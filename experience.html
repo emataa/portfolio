@@ -16,7 +16,7 @@
     <meta property="og:title" content="Experience // Ken Emata" />
     <meta
       property="og:description"
-      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+      content="Fourth-year CS student at SFU. I build, test, and (occasionally) break software."
     />
     <meta property="og:url" content="https://www.kenemata.com/experience.html" />
     <meta
@@ -32,7 +32,7 @@
     <meta name="twitter:title" content="Experience // Ken Emata" />
     <meta
       name="twitter:description"
-      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+      content="Fourth-year CS student at SFU. I build, test, and (occasionally) break software."
     />
     <meta
       name="twitter:image"
@@ -43,7 +43,7 @@
     </script>
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=47" />
+    <link rel="stylesheet" href="style.css?v=48" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -88,38 +88,42 @@
               </div>
               <span class="entry-year">Oct – Dec 2026</span>
             </div>
+            <dl class="exp-results">
+              <div><dt>0 → 63</dt><dd>automated tests</dd></div>
+              <div><dt>97% faster</dt><dd>browser tests, 50 → 1.5 min</dd></div>
+              <div><dt>12 → 0</dt><dd>vulnerabilities</dd></div>
+              <div><dt>0</dt><dd>WCAG 2.1 AA violations</dd></div>
+            </dl>
             <ul class="entry-bullets">
               <li>
-                Took a React/Vite marketplace from 0 automated tests to 95 by
-                building a GitHub Actions pipeline that runs 5 checks on every
-                push: lint and build, security audit, 19 backend tests and 76
-                Playwright browser tests.
+                Uncovered and fixed 2 checkout flaws that let sellers lower
+                order totals with negative prices and shoppers submit invalid
+                cart quantities, by adding server-side validation and API tests
+                for permissions, tax and payments.
               </li>
               <li>
-                Cut browser test time by about 97% (50 minutes with 4 failures
-                to 1.3 minutes, all passing) by blocking outside network calls,
-                mocking the API with test data and running tests in parallel.
+                Established automated testing for a marketplace with none,
+                building a CI pipeline that gates every push on lint, build, a
+                security audit, 34 API tests and 29 browser tests.
               </li>
               <li>
-                Reduced dependency vulnerabilities from 12 to 0 (2 critical) by
-                updating packages and replacing a library that pulled in an
-                unsafe archive tool, then added a CI security gate and weekly
-                Dependabot updates.
+                Accelerated browser tests by 97% (50 min with 4 failures to
+                under 1.5 min, all passing) by mocking the API, parallelizing
+                runs and eliminating duplicate tests.
               </li>
               <li>
-                Tripled browser coverage from 26 to 76 tests with axe
-                accessibility scans (WCAG 2.1 AA) and phone-size runs, then
-                fixed the 3 accessibility bugs they found, including home-page
-                text screen readers skipped.
+                Eliminated all 12 dependency vulnerabilities (2 critical) and
+                kept them at zero with a CI security gate and monthly automated
+                dependency updates.
               </li>
               <li>
-                Replaced all 40 pop-up error alerts with on-page notices and
-                accessible confirm dialogs across the shop, cart, seller portal
-                and admin dashboard, after auditing the front end and ranking
-                risks for non-technical stakeholders.
+                Achieved 0 WCAG 2.1 AA violations across 12 public pages by
+                introducing automated accessibility scans at desktop and phone
+                sizes and resolving every issue found.
               </li>
             </ul>
-            <p class="entry-tech">Playwright · axe-core · Node test runner · GitHub Actions · Dependabot · React · Vite · Tailwind · Supabase</p>
+            <p class="entry-tech">Playwright · axe-core · Node test runner · GitHub Actions · Dependabot · React · Vite · Supabase</p>
+            <p class="project-links entry-links"><a href="https://big-bazzaar.vercel.app/" target="_blank" rel="noopener">Live site ↗</a></p>
           </li>
 
           <li class="exp-card">
@@ -132,22 +136,16 @@
             </div>
             <ul class="entry-bullets">
               <li>
-                Designed and delivered technical curriculum for 30+ students
-                ages 4–13, translating programming and engineering fundamentals
-                into structured, age-appropriate lessons.
+                Designed and led hands-on Python, JavaScript, HTML/CSS and
+                Scratch lessons that teach programming fundamentals to 30+
+                students ages 4–13.
               </li>
               <li>
-                Built programming modules in Python, JavaScript, HTML/CSS, and
-                Scratch covering core concepts including loops, conditional
-                logic, and variables.
-              </li>
-              <li>
-                Engineered hands-on robotics lessons using U20 Pro and VEX GO
-                kits, focusing on mechanical assembly, structural stability, and
-                sensor integration.
+                Built robotics lessons with U20 Pro and VEX GO kits covering
+                mechanical assembly, structural stability and sensors.
               </li>
             </ul>
-            <p class="entry-tech">Python · JavaScript · HTML/CSS · Scratch · VEX GO · U20 Pro</p>
+            <p class="entry-tech">Python · JavaScript · HTML/CSS · Scratch</p>
           </li>
         </ol>
       </section>
@@ -166,6 +164,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=34"></script>
+    <script src="script.js?v=35"></script>
   </body>
 </html>

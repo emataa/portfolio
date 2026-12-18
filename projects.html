@@ -16,7 +16,7 @@
     <meta property="og:title" content="Projects // Ken Emata" />
     <meta
       property="og:description"
-      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+      content="Fourth-year CS student at SFU. I build, test, and (occasionally) break software."
     />
     <meta property="og:url" content="https://www.kenemata.com/projects.html" />
     <meta
@@ -32,7 +32,7 @@
     <meta name="twitter:title" content="Projects // Ken Emata" />
     <meta
       name="twitter:description"
-      content="Fourth-year CS student at SFU. Systems programming, emulators, security, and full-stack projects."
+      content="Fourth-year CS student at SFU. I build, test, and (occasionally) break software."
     />
     <meta
       name="twitter:image"
@@ -43,7 +43,7 @@
     </script>
     <link rel="preload" href="assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=47" />
+    <link rel="stylesheet" href="style.css?v=48" />
   </head>
   <body>
     <header class="site-header" id="siteHeader">
@@ -88,14 +88,13 @@
                 <time class="project-date" datetime="2026-10">Oct – Nov 2026</time>
               </div>
               <p class="project-desc">A cycle-accurate CHIP-8 interpreter and emulator written from scratch in Rust. A core library handles the CPU, memory, 60Hz timers, and display buffer, and a separate SDL2 frontend handles the 15x-scaled window, keyboard input, and square-wave audio.</p>
-              <p class="project-tech">Rust · SDL2 · Systems</p>
+              <p class="project-tech">Rust</p>
               <p class="project-links">
               <a href="https://github.com/emataa/kettle" target="_blank" rel="noopener">Source on GitHub ↗</a>
               <a href="./">Run it on the home page →</a>
               </p>
             </div>
           </li>
-
           <li class="project" id="cubic">
             <a class="project-shot project-shot--cubic" href="https://playcubic.tech/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/projects/cubic.jpg" alt="Cubic title screen: a pixel-art cube floating in the sky with a Play button" width="1400" height="914" decoding="async" loading="lazy" />
@@ -113,41 +112,6 @@
               </p>
             </div>
           </li>
-
-          <li class="project" id="pipeline">
-            <a class="project-shot project-shot--pipeline" href="https://github.com/emataa/305-Final" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/pipeline.svg?v=2" alt="Line chart of execution time by pipeline depth for three workload traces; time falls as depth rises from 1 to 4" width="840" height="450" decoding="async" loading="lazy" />
-            </a>
-            <div class="project-body">
-              <div class="project-head">
-                <h2 class="project-title">Superscalar CPU Pipeline</h2>
-                <time class="project-date" datetime="2026-03">Mar – Apr 2026</time>
-              </div>
-              <p class="project-desc">A trace-driven, cycle-by-cycle simulator of a 2-wide in-order superscalar pipeline in C++. It models data, control, and structural hazards across four pipeline depths, and indexes multi-million-instruction traces for fast seeking. Deeper pipelines cut runtime 31–40% across three workloads.</p>
-              <p class="project-tech">C++ · Computer Architecture · Make</p>
-              <p class="project-links">
-              <a href="https://github.com/emataa/305-Final" target="_blank" rel="noopener">Source on GitHub ↗</a>
-              </p>
-            </div>
-          </li>
-
-          <li class="project" id="connect-four">
-            <a class="project-shot project-shot--connect-four" href="https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="assets/projects/connect-four.jpg" alt="Connect Four client mid-game, waiting on the opponent’s turn" width="1030" height="1260" decoding="async" loading="lazy" />
-            </a>
-            <div class="project-body">
-              <div class="project-head">
-                <h2 class="project-title">Connect Four</h2>
-                <time class="project-date" datetime="2026-04">Apr 2026</time>
-              </div>
-              <p class="project-desc">A two-player Connect Four game communicating over a raw TCP socket. A multithreaded server manages game state, move validation, and win detection while broadcasting JSON updates to tkinter GUI clients.</p>
-              <p class="project-tech">Python · Raw TCP Sockets · Multithreading · tkinter</p>
-              <p class="project-links">
-              <a href="https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main" target="_blank" rel="noopener">Source on GitHub ↗</a>
-              </p>
-            </div>
-          </li>
-
           <li class="project" id="cellar">
             <a class="project-shot project-shot--cellar" href="https://github.com/emataa/cellar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/projects/cellar.jpg" alt="Cellar command-line help output listing init, list, get, add, delete, gen and change-password" width="1400" height="753" decoding="async" loading="lazy" />
@@ -158,13 +122,44 @@
                 <time class="project-date" datetime="2026-09">Sep 2026</time>
               </div>
               <p class="project-desc">A CLI password manager that generates and stores a unique password per entry in a single encrypted file on disk. Everything is protected with Argon2id key derivation and AES-256-GCM authenticated encryption.</p>
-              <p class="project-tech">Python · Argon2id · AES-256-GCM · CLI</p>
+              <p class="project-tech">Python</p>
               <p class="project-links">
               <a href="https://github.com/emataa/cellar" target="_blank" rel="noopener">Source on GitHub ↗</a>
               </p>
             </div>
           </li>
-
+          <li class="project" id="connect-four">
+            <a class="project-shot project-shot--connect-four" href="https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/connect-four.jpg" alt="Connect Four client mid-game, waiting on the opponent’s turn" width="1030" height="1260" decoding="async" loading="lazy" />
+            </a>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Connect Four</h2>
+                <time class="project-date" datetime="2026-04">Apr 2026</time>
+              </div>
+              <p class="project-desc">A two-player Connect Four game communicating over a raw TCP socket. A multithreaded server manages game state, move validation, and win detection while broadcasting JSON updates to tkinter GUI clients.</p>
+              <p class="project-tech">Python</p>
+              <p class="project-links">
+              <a href="https://github.com/emataa/CMPT371_A3_ConnectFour/tree/main" target="_blank" rel="noopener">Source on GitHub ↗</a>
+              </p>
+            </div>
+          </li>
+          <li class="project" id="pipeline">
+            <a class="project-shot project-shot--pipeline" href="https://github.com/emataa/305-Final" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/projects/pipeline.svg?v=2" alt="Line chart of execution time by pipeline depth for three workload traces; time falls as depth rises from 1 to 4" width="840" height="450" decoding="async" loading="lazy" />
+            </a>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Superscalar CPU Pipeline</h2>
+                <time class="project-date" datetime="2026-03">Mar – Apr 2026</time>
+              </div>
+              <p class="project-desc">A trace-driven, cycle-by-cycle simulator of a 2-wide in-order superscalar pipeline in C++. It models data, control, and structural hazards across four pipeline depths, and indexes multi-million-instruction traces for fast seeking. Deeper pipelines cut runtime 31–40% across three workloads.</p>
+              <p class="project-tech">C++</p>
+              <p class="project-links">
+              <a href="https://github.com/emataa/305-Final" target="_blank" rel="noopener">Source on GitHub ↗</a>
+              </p>
+            </div>
+          </li>
           <li class="project" id="turtle-trips">
             <a class="project-shot project-shot--turtle-trips" href="https://github.com/ltanafranca1004/Turtle-Trips-AI" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/projects/turtle-trips.jpg" alt="Turtle Trips showing two generated Vancouver itineraries side by side" width="1400" height="754" decoding="async" loading="lazy" />
@@ -181,7 +176,6 @@
               </p>
             </div>
           </li>
-
           <li class="project" id="marketmimic">
             <a class="project-shot project-shot--marketmimic" href="https://github.com/munir-nuggets/CMPT276-project" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <img src="assets/projects/marketmimic.jpg" alt="MarketMimic stock page for AAPL with price details and a historical price chart" width="1400" height="783" decoding="async" loading="lazy" />
@@ -214,6 +208,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=34"></script>
+    <script src="script.js?v=35"></script>
   </body>
 </html>
